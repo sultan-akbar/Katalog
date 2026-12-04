@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /keranjang
+Disallow: /checkout
+Disallow: /akun
+Disallow: /admin
+
+Sitemap: https://sinergiwarna.masjidhijau.com/sitemap.xml

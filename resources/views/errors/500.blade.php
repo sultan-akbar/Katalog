@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('kode', '500')
+@section('judul', 'Terjadi kesalahan')
+@section('pesan', 'Maaf, ada gangguan di server kami. Silakan coba lagi beberapa saat lagi.')
+@section('muat', '1')
