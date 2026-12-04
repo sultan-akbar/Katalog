@@ -55,10 +55,10 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
-    public function isAdmin(): bool
-    {
-        return $this->peran->isAdmin();
-    }
+public function isAdmin(): bool
+{
+    return $this->peran?->isAdmin() ?? false;
+}
 
     public function alamat()
     {

@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
-                'izin' => $request->user()?->peran->izin() ?? [],
+                'izin' => $request->user()?->peran?->izin() ?? [],
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
