@@ -266,7 +266,7 @@ export default function Checkout({
             return;
         }
         const ac = new AbortController();
-        ambilJson<{ items: Record<string, Info> | Info[] }>(
+        void ambilJson<{ items: Record<string, Info> | Info[] }>(
             `/keranjang/detail?ids=${ids}`,
             ac.signal,
         ).then((r) => {
@@ -314,7 +314,7 @@ export default function Checkout({
         setMemuatOpsi(true);
         setGalatOpsi(null);
         setPilihan(null);
-        ambilJson<Opsi & { galat?: string }>(
+        void ambilJson<Opsi & { galat?: string }>(
             `/checkout/ongkir?alamat_id=${alamatId}&items=${kunciItem}`,
             ac.signal,
         ).then((r) => {
@@ -355,7 +355,7 @@ export default function Checkout({
             return;
         }
         const ac = new AbortController();
-        ambilJson<{ valid: boolean; diskon: number; pesan: string }>(
+        void ambilJson<{ valid: boolean; diskon: number; pesan: string }>(
             `/checkout/voucher?kode=${encodeURIComponent(kodeAktif)}&items=${kunciItem}&ongkir=${ongkir}`,
             ac.signal,
         ).then((r) => {

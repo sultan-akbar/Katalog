@@ -107,40 +107,6 @@ function Bagian({
     );
 }
 
-/* angka yang menghitung naik saat masuk layar (GSAP ScrollTrigger) */
-function Angka({ nilai }: { nilai: number }) {
-    const el = useRef<HTMLSpanElement>(null);
-    const fmt = (v: number) => Math.round(v).toLocaleString('id-ID');
-
-    useGSAP(
-        () => {
-            const node = el.current;
-            if (!node) return;
-            if (kurangiGerak()) {
-                node.textContent = fmt(nilai);
-                return;
-            }
-            const o = { v: 0 };
-            gsap.to(o, {
-                v: nilai,
-                duration: 1.6,
-                ease: 'power2.out',
-                scrollTrigger: { trigger: node, start: 'top 92%', once: true },
-                onUpdate: () => {
-                    node.textContent = fmt(o.v);
-                },
-            });
-        },
-        { dependencies: [nilai] },
-    );
-
-    return (
-        <span ref={el} className="tabular-nums">
-            {fmt(nilai)}
-        </span>
-    );
-}
-
 function Hero({ slide }: { slide: Slide[] }) {
     const akar = useRef<HTMLDivElement>(null);
     const ref = useRef<HTMLDivElement>(null);

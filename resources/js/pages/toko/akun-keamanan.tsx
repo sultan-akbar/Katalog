@@ -1,15 +1,12 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import { ChevronRight, ShieldCheck } from 'lucide-react';
+import { Head, useForm } from '@inertiajs/react';
 import { FormEvent, ReactNode } from 'react';
 import { Bidang, InputSandi, TombolAuth } from '@/components/auth/bidang';
 import FlashToko from '@/components/toko/flash';
 import StoreLayout from '@/layouts/store-layout';
 
 export default function AkunKeamanan({
-    dua_langkah,
     login_terakhir,
 }: {
-    dua_langkah: boolean;
     login_terakhir: string | null;
 }) {
     const f = useForm({

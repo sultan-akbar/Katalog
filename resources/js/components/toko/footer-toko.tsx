@@ -1,12 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
 import Logo from '@/components/logo';
 import { IkonSosmed, warnaSosmed } from '@/components/toko/ikon-sosmed';
-import type { FooterInfo, TokoInfo } from '@/components/toko/tipe';
+import type { FooterInfo } from '@/components/toko/tipe';
 
 export default function FooterToko() {
-    const { footer, toko } = usePage<{
+    const { footer } = usePage<{
         footer: FooterInfo | null;
-        toko: TokoInfo | null;
     }>().props;
     if (!footer) return null;
 

@@ -65,7 +65,8 @@ const SEKSI = [
     { id: 's-bayar', t: 'Pembayaran' },
 ];
 
-const teks = (v: unknown) => (v === null || v === undefined ? '' : String(v));
+const teks = (v: string | number | null | undefined) =>
+    v === null || v === undefined ? '' : String(v);
 const tarifKosong = (): Tarif => ({
     nama_zona: '',
     kota_id_ro: '',

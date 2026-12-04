@@ -10,14 +10,6 @@ type Props = {
     terbaru: ProdukKartu[];
 };
 
-/* urutan warna dipakai bergilir, seperti deretan kartu contoh warna cat */
-const WARNA = [
-    'from-sw-merah to-sw-merah-tua',
-    'from-sw-biru to-sw-navy',
-    'from-sw-merah-tua to-sw-navy',
-    'from-sw-biru-muda to-sw-biru',
-];
-
 function SubJudul({ children }: { children: string }) {
     return (
         <h3 className="mb-2.5 text-sm font-bold tracking-tight text-foreground">
@@ -28,47 +20,6 @@ function SubJudul({ children }: { children: string }) {
 
 /* wadah geser mendatar yang melebar sampai tepi layar di HP */
 const GESER = `-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 pt-1 md:-mx-6 md:px-6 ${SEMBUNYI_SCROLL}`;
-
-function Chip({
-    nama,
-    slug,
-    warna,
-}: {
-    nama: string;
-    slug: string;
-    warna: string;
-}) {
-    return (
-        <Link
-            href={`/shop?kategori=${slug}`}
-            className="group relative block w-36 shrink-0 snap-start overflow-hidden rounded-xl border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_22px_-12px_rgba(15,42,92,0.5)] focus-visible:outline-2 focus-visible:outline-sw-biru md:w-auto"
-        >
-            <div
-                className={`relative h-16 overflow-hidden bg-gradient-to-br ${warna}`}
-            >
-                <span
-                    aria-hidden
-                    className="pointer-events-none absolute -right-1 -bottom-5 text-[4.75rem] leading-none font-black text-white/15 transition-transform duration-500 select-none group-hover:scale-110 group-hover:-rotate-12"
-                >
-                    {nama.charAt(0).toUpperCase()}
-                </span>
-                {/* sapuan roller cat saat disentuh */}
-                <span
-                    aria-hidden
-                    className="absolute inset-y-0 -left-1/3 w-1/3 -skew-x-[18deg] bg-white/30 transition-transform duration-700 ease-out group-hover:translate-x-[430%]"
-                />
-            </div>
-            <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                <span className="line-clamp-1 text-[13px] font-bold">
-                    {nama}
-                </span>
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-sw-merah group-hover:text-white">
-                    <ChevronRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </span>
-            </div>
-        </Link>
-    );
-}
 
 export default function ProdukBeranda({ kategori, unggulan, terbaru }: Props) {
     if (terbaru.length === 0 && unggulan.length === 0) {

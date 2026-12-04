@@ -77,7 +77,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         });
 
         // Sinkronkan Lenis <-> GSAP ScrollTrigger
-        l.on('scroll', ScrollTrigger.update);
+        l.on('scroll', () => ScrollTrigger.update());
         const tick = (t: number) => l.raf(t * 1000);
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
