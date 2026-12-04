@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ExportExcel;
 use App\Support\Periode;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
-use App\Support\ExportExcel;
 
 class LaporanPenjualanController extends Controller implements HasMiddleware
 {
@@ -63,7 +63,7 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
             ];
         })->all();
 
-        $nilai = $rows->map(fn($r) => ['total' => (float) $r->total, 'jumlah' => (int) $r->jumlah])->all();
+        $nilai = $rows->map(fn ($r) => ['total' => (float) $r->total, 'jumlah' => (int) $r->jumlah])->all();
 
         return Inertia::render('admin/laporan/penjualan', [
             'filter' => ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()],
@@ -90,7 +90,7 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
     {
         [$dari, $sampai] = Periode::dari($request);
         $label = ['dibayar' => 'Dibayar', 'diproses' => 'Diproses', 'dikirim' => 'Dikirim', 'selesai' => 'Selesai'];
-        $rp = fn(float $n) => 'Rp ' . number_format($n, 0, ',', '.');
+        $rp = fn (float $n) => 'Rp '.number_format($n, 0, ',', '.');
 
         $q = DB::table('pesanan as p')
             ->leftJoin('users as u', 'u.id', '=', 'p.pengguna_id')
@@ -141,7 +141,7 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
             "laporan-penjualan_{$dari->toDateString()}_sd_{$sampai->toDateString()}.xlsx",
             'Laporan Penjualan',
             [
-                ['Periode', $dari->format('d/m/Y') . ' - ' . $sampai->format('d/m/Y')],
+                ['Periode', $dari->format('d/m/Y').' - '.$sampai->format('d/m/Y')],
                 ['Jumlah pesanan', (string) count($baris)],
                 ['Total penerimaan', $rp($t['total'])],
                 ['Laba kotor', $rp($t['laba'])],
@@ -162,7 +162,7 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
                 ['Laba kotor', 16, 'rupiah'],
             ],
             $baris,
-            [null, null, 'TOTAL (' . count($baris) . ' pesanan)', null, null, $t['subtotal'], $t['diskon'], $t['ongkir'], $t['biaya'], $t['total'], $t['hpp'], $t['laba']],
+            [null, null, 'TOTAL ('.count($baris).' pesanan)', null, null, $t['subtotal'], $t['diskon'], $t['ongkir'], $t['biaya'], $t['total'], $t['hpp'], $t['laba']],
         );
     }
 
@@ -176,7 +176,7 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
                 SUM(i.subtotal - COALESCE(i.harga_modal, 0) * i.jumlah) as laba')
             ->groupBy('i.produk_id', 'i.nama_produk')
             ->orderByDesc('omzet')->limit(8)->get()
-            ->map(fn($r) => [
+            ->map(fn ($r) => [
                 'produk_id' => $r->produk_id,
                 'nama' => $r->nama_produk,
                 'qty' => (int) $r->qty,
@@ -195,6 +195,6 @@ class LaporanPenjualanController extends Controller implements HasMiddleware
             ->selectRaw("COALESCE(k.nama, 'Tanpa kategori') as nama, SUM(i.jumlah) as qty, SUM(i.subtotal) as omzet")
             ->groupBy('k.id', 'k.nama')
             ->orderByDesc('omzet')->limit(8)->get()
-            ->map(fn($r) => ['nama' => $r->nama, 'qty' => (int) $r->qty, 'omzet' => (float) $r->omzet])->all();
+            ->map(fn ($r) => ['nama' => $r->nama, 'qty' => (int) $r->qty, 'omzet' => (float) $r->omzet])->all();
     }
 }

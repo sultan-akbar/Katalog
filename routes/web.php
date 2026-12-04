@@ -1,38 +1,36 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KategoriController;
-use App\Http\Controllers\Admin\ProdukController;
-use App\Http\Controllers\Admin\LaporanStokController;
-use App\Http\Controllers\Admin\StokController;
-use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\LaporanPenjualanController;
+use App\Http\Controllers\Admin\LaporanStokController;
 use App\Http\Controllers\Admin\PembayaranController;
-use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\PesananController;
+use App\Http\Controllers\Admin\ProdukController;
+use App\Http\Controllers\Admin\RefundController as AdminRefundController;
+use App\Http\Controllers\Admin\StokController;
 use App\Http\Controllers\Admin\TampilanController;
 use App\Http\Controllers\Admin\VoucherController;
-use App\Http\Controllers\TokoController;
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\LokasiController;
 use App\Http\Controllers\PesananSayaController;
-use App\Http\Controllers\TripayCallbackController;
-use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\Admin\RefundController as AdminRefundController;
 use App\Http\Controllers\RefundSayaController;
-
-
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TokoController;
+use App\Http\Controllers\TripayCallbackController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 // ---------- Toko (publik) ----------
 Route::get('/', [TokoController::class, 'beranda'])->name('home');
 Route::get('shop', [TokoController::class, 'shop'])->name('shop');
 Route::get('shop/muat', [TokoController::class, 'muat'])->middleware('throttle:60,1')->name('shop.muat');
 Route::get('produk/{slug}', [TokoController::class, 'detail'])->name('produk.detail');
-Route::get('keranjang', fn() => Inertia::render('toko/keranjang'))->name('keranjang');
+Route::get('keranjang', fn () => Inertia::render('toko/keranjang'))->name('keranjang');
 Route::get('keranjang/detail', [TokoController::class, 'keranjangDetail'])->middleware('throttle:60,1')->name('keranjang.detail');
 Route::get('akun', [TokoController::class, 'akun'])->name('akun');
 Route::get('halaman/{slug}', [TokoController::class, 'halaman'])->name('halaman');
@@ -44,7 +42,7 @@ Route::middleware('auth')->prefix('akun')->name('akun.')->group(function () {
     Route::delete('profil', [AkunController::class, 'hapus'])->name('hapus');
     Route::get('keamanan', [AkunController::class, 'keamanan'])->name('keamanan');
     Route::put('kata-sandi', [AkunController::class, 'ubahSandi'])->middleware('throttle:6,1')->name('sandi');
-    Route::get('tampilan', fn() => Inertia::render('toko/akun-tampilan'))->name('tampilan');
+    Route::get('tampilan', fn () => Inertia::render('toko/akun-tampilan'))->name('tampilan');
 
     Route::get('alamat', [AlamatController::class, 'index'])->name('alamat');
     Route::post('alamat', [AlamatController::class, 'store'])->name('alamat.simpan');
@@ -55,12 +53,10 @@ Route::middleware('auth')->prefix('akun')->name('akun.')->group(function () {
 
 // ---------- Setelah login ----------
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', fn() => auth()->user()->isAdmin()
+    Route::get('dashboard', fn () => auth()->user()->isAdmin()
         ? redirect()->route('admin.dashboard')
         : redirect()->route('akun'))->name('dashboard');
 });
-
-
 
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')
     ->group(function () {
@@ -145,7 +141,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::post('webhook/tripay', TripayCallbackController::class)
     ->middleware('throttle:120,1')->name('webhook.tripay');
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';
 // halaman pengaturan bawaan starter kit diarahkan ke halaman akun toko
 Route::redirect('settings', '/akun/profil');
 Route::redirect('settings/profile', '/akun/profil');

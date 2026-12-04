@@ -7,17 +7,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class VarianProduk extends Model
 {
-
-
     use SoftDeletes;
+
     protected $table = 'varian_produk';
+
     protected $guarded = ['id'];
+
     protected $casts = ['aktif' => 'boolean'];
 
     public function produk()
     {
         return $this->belongsTo(Produk::class);
     }
+
     public function mutasi()
     {
         return $this->hasMany(MutasiStok::class, 'varian_id');
@@ -37,7 +39,7 @@ class VarianProduk extends Model
     {
         return trim(collect([
             $this->nama_warna,
-            $this->kode_warna ? '(' . $this->kode_warna . ')' : null,
+            $this->kode_warna ? '('.$this->kode_warna.')' : null,
             $this->label_ukuran,
         ])->filter()->implode(' ')) ?: (string) $this->sku;
     }

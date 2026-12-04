@@ -17,7 +17,9 @@ use Inertia\Inertia;
 class TokoController extends Controller
 {
     private const BERBAYAR = ['dibayar', 'diproses', 'dikirim', 'selesai'];
+
     private const SLUG = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
+
     private const PER_HALAMAN = 12;
 
     public function beranda()

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\ExportExcel;
 use App\Support\Periode;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -10,7 +11,6 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
-use App\Support\ExportExcel;
 
 class PembayaranController extends Controller implements HasMiddleware
 {
@@ -85,57 +85,61 @@ class PembayaranController extends Controller implements HasMiddleware
     }
 
     public function export(Request $request)
-{
-    [$dari, $sampai] = Periode::dari($request);
-    $this->validasi($request);
-    $label = ['belum_dibayar' => 'Belum dibayar', 'dibayar' => 'Dibayar', 'kedaluwarsa' => 'Kedaluwarsa', 'gagal' => 'Gagal', 'dikembalikan' => 'Dikembalikan'];
-    $rp = fn (float $n) => 'Rp '.number_format($n, 0, ',', '.');
+    {
+        [$dari, $sampai] = Periode::dari($request);
+        $this->validasi($request);
+        $label = ['belum_dibayar' => 'Belum dibayar', 'dibayar' => 'Dibayar', 'kedaluwarsa' => 'Kedaluwarsa', 'gagal' => 'Gagal', 'dikembalikan' => 'Dikembalikan'];
+        $rp = fn (float $n) => 'Rp '.number_format($n, 0, ',', '.');
 
-    $q = $this->daftar($request, $dari, $sampai)
-        ->orderByRaw('COALESCE(b.dibayar_pada, b.created_at) ASC')->orderBy('b.id');
+        $q = $this->daftar($request, $dari, $sampai)
+            ->orderByRaw('COALESCE(b.dibayar_pada, b.created_at) ASC')->orderBy('b.id');
 
-    $baris = [];
-    $berhasil = 0;
-    $t = ['jumlah' => 0.0, 'fee_m' => 0.0, 'fee_p' => 0.0, 'bersih' => 0.0];
-    foreach ($q->cursor() as $r) {
-        $bersih = $r->jumlah_diterima !== null ? (float) $r->jumlah_diterima : (float) $r->jumlah - (float) $r->biaya_merchant;
-        $baris[] = [
-            count($baris) + 1, CarbonImmutable::parse($r->dibayar_pada ?? $r->created_at)->format('d/m/Y H:i'),
-            $r->nomor_pesanan, $r->referensi_tripay ?? '-', $r->nama_metode ?: $r->kode_metode,
-            $r->jumlah, $r->biaya_merchant, $r->biaya_pelanggan, $bersih, $label[$r->status] ?? $r->status,
-        ];
-        if ($r->status === 'dibayar') {
-            $berhasil++;
-            $t['jumlah'] += (float) $r->jumlah;
-            $t['fee_m'] += (float) $r->biaya_merchant;
-            $t['fee_p'] += (float) $r->biaya_pelanggan;
-            $t['bersih'] += $bersih;
+        $baris = [];
+        $berhasil = 0;
+        $t = ['jumlah' => 0.0, 'fee_m' => 0.0, 'fee_p' => 0.0, 'bersih' => 0.0];
+        foreach ($q->cursor() as $r) {
+            $bersih = $r->jumlah_diterima !== null ? (float) $r->jumlah_diterima : (float) $r->jumlah - (float) $r->biaya_merchant;
+            $baris[] = [
+                count($baris) + 1, CarbonImmutable::parse($r->dibayar_pada ?? $r->created_at)->format('d/m/Y H:i'),
+                $r->nomor_pesanan, $r->referensi_tripay ?? '-', $r->nama_metode ?: $r->kode_metode,
+                $r->jumlah, $r->biaya_merchant, $r->biaya_pelanggan, $bersih, $label[$r->status] ?? $r->status,
+            ];
+            if ($r->status === 'dibayar') {
+                $berhasil++;
+                $t['jumlah'] += (float) $r->jumlah;
+                $t['fee_m'] += (float) $r->biaya_merchant;
+                $t['fee_p'] += (float) $r->biaya_pelanggan;
+                $t['bersih'] += $bersih;
+            }
         }
+
+        $info = [
+            ['Periode', $dari->format('d/m/Y').' - '.$sampai->format('d/m/Y')],
+            ['Transaksi berhasil', $berhasil.' dari '.count($baris).' transaksi'],
+            ['Total dibayar pembeli', $rp($t['jumlah'])],
+            ['Diterima bersih', $rp($t['bersih'])],
+        ];
+        if ($request->filled('status')) {
+            $info[] = ['Filter status', $label[$request->input('status')] ?? $request->input('status')];
+        }
+        if ($request->filled('metode')) {
+            $info[] = ['Filter metode', (string) $request->input('metode')];
+        }
+        $info[] = ['Catatan', 'Baris TOTAL hanya menghitung transaksi berstatus Dibayar.'];
+
+        return ExportExcel::unduh(
+            "laporan-pembayaran_{$dari->toDateString()}_sd_{$sampai->toDateString()}.xlsx",
+            'Laporan Pembayaran',
+            $info,
+            [
+                ['No', 6, 'tengah'], ['Tanggal', 18, 'tengah'], ['No. pesanan', 26, 'teks'], ['Referensi Tripay', 22, 'teks'],
+                ['Metode', 24, 'teks'], ['Jumlah', 16, 'rupiah'], ['Fee merchant', 15, 'rupiah'], ['Fee pelanggan', 15, 'rupiah'],
+                ['Diterima bersih', 17, 'rupiah'], ['Status', 15, 'tengah'],
+            ],
+            $baris,
+            [null, null, 'TOTAL DIBAYAR ('.$berhasil.' transaksi)', null, null, $t['jumlah'], $t['fee_m'], $t['fee_p'], $t['bersih'], null],
+        );
     }
-
-    $info = [
-        ['Periode', $dari->format('d/m/Y').' - '.$sampai->format('d/m/Y')],
-        ['Transaksi berhasil', $berhasil.' dari '.count($baris).' transaksi'],
-        ['Total dibayar pembeli', $rp($t['jumlah'])],
-        ['Diterima bersih', $rp($t['bersih'])],
-    ];
-    if ($request->filled('status')) { $info[] = ['Filter status', $label[$request->input('status')] ?? $request->input('status')]; }
-    if ($request->filled('metode')) { $info[] = ['Filter metode', (string) $request->input('metode')]; }
-    $info[] = ['Catatan', 'Baris TOTAL hanya menghitung transaksi berstatus Dibayar.'];
-
-    return ExportExcel::unduh(
-        "laporan-pembayaran_{$dari->toDateString()}_sd_{$sampai->toDateString()}.xlsx",
-        'Laporan Pembayaran',
-        $info,
-        [
-            ['No', 6, 'tengah'], ['Tanggal', 18, 'tengah'], ['No. pesanan', 26, 'teks'], ['Referensi Tripay', 22, 'teks'],
-            ['Metode', 24, 'teks'], ['Jumlah', 16, 'rupiah'], ['Fee merchant', 15, 'rupiah'], ['Fee pelanggan', 15, 'rupiah'],
-            ['Diterima bersih', 17, 'rupiah'], ['Status', 15, 'tengah'],
-        ],
-        $baris,
-        [null, null, 'TOTAL DIBAYAR ('.$berhasil.' transaksi)', null, null, $t['jumlah'], $t['fee_m'], $t['fee_p'], $t['bersih'], null],
-    );
-}
 
     private function validasi(Request $request): void
     {

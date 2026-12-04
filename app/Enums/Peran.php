@@ -39,7 +39,7 @@ enum Peran: string
                 'pembayaran.lihat',
                 'laporan.penjualan',
                 'laporan.stok',
-                'refund.lihat', 
+                'refund.lihat',
                 'refund.proses',
             ],
             self::AdminKonten => [
@@ -69,6 +69,7 @@ enum Peran: string
     public function boleh(string $izin): bool
     {
         $daftar = $this->izin();
+
         return in_array('*', $daftar, true) || in_array($izin, $daftar, true);
     }
 }

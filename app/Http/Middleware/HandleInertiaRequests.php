@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Pengaturan;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -44,27 +45,27 @@ class HandleInertiaRequests extends Middleware
                 'izin' => $request->user()?->peran->izin() ?? [],
             ],
             'flash' => [
-                'success' => fn() => $request->session()->get('success'),
-                'error' => fn() => $request->session()->get('error'),
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
             ],
-            'toko' => fn() => $request->is('admin*') ? null : array_merge(
+            'toko' => fn () => $request->is('admin*') ? null : array_merge(
                 ['nama' => config('app.name'), 'logo' => null, 'telepon' => '', 'whatsapp' => '', 'email' => '', 'alamat' => ''],
-                (array) \App\Models\Pengaturan::ambil('toko', []),
+                (array) Pengaturan::ambil('toko', []),
             ),
-            'footer' => fn() => $request->is('admin*') ? null : $this->footerToko(),
-            'sidebarOpen' => !$request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'footer' => fn () => $request->is('admin*') ? null : $this->footerToko(),
+            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
 
     private function footerToko(): array
     {
-        $f = (array) \App\Models\Pengaturan::ambil('footer', []);
+        $f = (array) Pengaturan::ambil('footer', []);
 
         return [
             'tentang' => $f['tentang'] ?? '',
-            'hak_cipta' => ($f['hak_cipta'] ?? '') ?: '© ' . date('Y') . ' ' . config('app.name'),
+            'hak_cipta' => ($f['hak_cipta'] ?? '') ?: '© '.date('Y').' '.config('app.name'),
             'kolom' => array_values((array) ($f['kolom'] ?? [])),
-            'sosial' => array_values(array_filter((array) ($f['sosial'] ?? []), fn($s) => $s['aktif'] ?? true)),
+            'sosial' => array_values(array_filter((array) ($f['sosial'] ?? []), fn ($s) => $s['aktif'] ?? true)),
         ];
     }
 }

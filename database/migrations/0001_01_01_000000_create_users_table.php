@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
@@ -18,7 +19,7 @@ return new class extends Migration {
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('peran', ['pelanggan', 'super_admin', 'admin_gudang', 'admin_keuangan', 'admin_konten'])
-                  ->default('pelanggan');
+                ->default('pelanggan');
             $table->boolean('aktif')->default(true);
             $table->timestamp('login_terakhir_pada')->nullable();
             $table->rememberToken();

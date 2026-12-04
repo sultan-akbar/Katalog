@@ -14,6 +14,7 @@ class HalamanKebijakanSeeder extends Seeder
         foreach ($this->halaman() as $slug => [$judul, $isi]) {
             if (Pengaturan::whereKey('halaman.'.$slug)->exists()) {
                 $this->command?->warn("Dilewati (sudah ada): {$slug}");
+
                 continue;
             }
             $deskripsi = Str::limit((string) preg_replace('/\s+/', ' ', explode("\n\n", trim($isi))[0]), 150, '');
@@ -175,7 +176,7 @@ Jika Anda membayar setelah batas waktu atau terjadi kendala pembayaran, hubungi 
 {$kontak}
 TXT],
 
-            'cara-pemesanan' => ['Cara Pemesanan', <<<TXT
+            'cara-pemesanan' => ['Cara Pemesanan', <<<'TXT'
 1. PILIH PRODUK
 Telusuri katalog di menu Shop, pilih warna (lihat kode warna) dan ukuran kemasan, lalu tambahkan ke keranjang.
 

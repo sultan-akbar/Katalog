@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Pembayaran;
 use App\Models\Pesanan;
 use App\Models\RiwayatPesanan;
 use App\Services\PelacakanService;
 use App\Services\PembayaranService;
 use App\Services\RajaOngkirService;
+use App\Services\RefundService;
 use App\Services\TripayService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use RuntimeException;
-use App\Services\RefundService;
 
 class PesananSayaController extends Controller
 {
@@ -101,9 +100,9 @@ class PesananSayaController extends Controller
                 'batas' => $menunggu ? $p->batas_bayar_pada?->toIso8601String() : null,
             ],
             'refund' => [
-                'ada' => $p->refund !== null, 
-                'status' => $p->refund?->status, 
-                'bisa' => $refund->halangan($p) === null
+                'ada' => $p->refund !== null,
+                'status' => $p->refund?->status,
+                'bisa' => $refund->halangan($p) === null,
             ],
             'item' => $p->item->map(function ($it) {
                 $g = $it->varian?->produk?->gambar;

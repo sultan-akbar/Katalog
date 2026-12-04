@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('pengaturan', function (Blueprint $table) {
-    $table->string('kunci', 80)->primary();
-    $table->json('nilai')->nullable();
-    $table->string('kelompok', 40)->default('umum');
-    $table->unsignedBigInteger('diubah_oleh')->nullable();
-    $table->timestamp('diubah_pada')->useCurrent()->useCurrentOnUpdate();
-});
+        Schema::create('pengaturan', function (Blueprint $table) {
+            $table->string('kunci', 80)->primary();
+            $table->json('nilai')->nullable();
+            $table->string('kelompok', 40)->default('umum');
+            $table->unsignedBigInteger('diubah_oleh')->nullable();
+            $table->timestamp('diubah_pada')->useCurrent()->useCurrentOnUpdate();
+        });
     }
 
     /**

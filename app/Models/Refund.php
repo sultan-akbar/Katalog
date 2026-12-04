@@ -8,15 +8,24 @@ use Illuminate\Database\Eloquent\Model;
 class Refund extends Model
 {
     protected $table = 'refund';
+
     protected $guarded = ['id'];
+
     protected $casts = [
         'item' => 'array', 'foto' => 'array',
         'rekening_bank' => 'encrypted', 'rekening_nomor' => 'encrypted', 'rekening_nama' => 'encrypted',
         'diputus_pada' => 'datetime', 'selesai_pada' => 'datetime',
     ];
 
-    public function pesanan() { return $this->belongsTo(Pesanan::class); }
-    public function pengguna() { return $this->belongsTo(User::class, 'pengguna_id'); }
+    public function pesanan()
+    {
+        return $this->belongsTo(Pesanan::class);
+    }
+
+    public function pengguna()
+    {
+        return $this->belongsTo(User::class, 'pengguna_id');
+    }
 
     public function tampilan(bool $admin = false): array
     {

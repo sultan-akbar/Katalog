@@ -16,8 +16,11 @@ use Inertia\Inertia;
 class TampilanController extends Controller
 {
     private const URL_AMAN = '/^(\/(?!\/)|https?:\/\/)/';
+
     private const URL_FOOTER = '/^(\/(?!\/)|https?:\/\/|mailto:|tel:)/';
+
     private const SLUG = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
+
     private const PLATFORM = ['instagram', 'facebook', 'tiktok', 'whatsapp', 'youtube', 'x', 'shopee', 'tokopedia'];
 
     public function index()

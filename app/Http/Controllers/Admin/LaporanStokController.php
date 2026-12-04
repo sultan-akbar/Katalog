@@ -4,13 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\VarianProduk;
+use App\Support\ExportExcel;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
-use App\Support\ExportExcel;
 
 class LaporanStokController extends Controller implements HasMiddleware
 {
@@ -43,14 +43,14 @@ class LaporanStokController extends Controller implements HasMiddleware
                 ->groupBy('jenis')->get(),
             'baris' => $this->query($dari, $sampai, $request->q)
                 ->paginate(25)->withQueryString()
-                ->through(fn($v) => $this->baris($v)),
+                ->through(fn ($v) => $this->baris($v)),
         ]);
     }
 
     public function export(Request $request)
     {
         [$dari, $sampai] = $this->rentang($request);
-        $rp = fn(float $n) => 'Rp ' . number_format($n, 0, ',', '.');
+        $rp = fn (float $n) => 'Rp '.number_format($n, 0, ',', '.');
 
         $baris = [];
         $t = ['masuk' => 0, 'keluar' => 0, 'sekarang' => 0, 'nilai' => 0.0];
@@ -81,7 +81,7 @@ class LaporanStokController extends Controller implements HasMiddleware
             "laporan-stok_{$dari->toDateString()}_sd_{$sampai->toDateString()}.xlsx",
             'Laporan Stok',
             [
-                ['Periode mutasi', $dari->format('d/m/Y') . ' - ' . $sampai->format('d/m/Y')],
+                ['Periode mutasi', $dari->format('d/m/Y').' - '.$sampai->format('d/m/Y')],
                 ['Jumlah varian', (string) count($baris)],
                 ['Total unit saat ini', number_format($t['sekarang'], 0, ',', '.')],
                 ['Nilai stok (HPP)', $rp($t['nilai'])],
@@ -122,7 +122,7 @@ class LaporanStokController extends Controller implements HasMiddleware
 
     private function query(CarbonInterface $dari, CarbonInterface $sampai, ?string $q)
     {
-        $mutasi = fn() => DB::table('mutasi_stok')
+        $mutasi = fn () => DB::table('mutasi_stok')
             ->whereColumn('varian_id', 'varian_produk.id')
             ->whereNotIn('jenis', ['tahan', 'lepas_tahan']);
 
@@ -143,11 +143,11 @@ class LaporanStokController extends Controller implements HasMiddleware
                     ->selectRaw('COALESCE(ABS(SUM(perubahan_jumlah)),0)'),
                 'keluar'
             )
-            ->when($q, fn($b, $v) => $b->where(
-                fn($w) => $w->where('sku', 'like', "%$v%")
+            ->when($q, fn ($b, $v) => $b->where(
+                fn ($w) => $w->where('sku', 'like', "%$v%")
                     ->orWhere('nama_warna', 'like', "%$v%")
                     ->orWhere('kode_warna', 'like', "%$v%")
-                    ->orWhereHas('produk', fn($p) => $p->where('nama', 'like', "%$v%"))
+                    ->orWhereHas('produk', fn ($p) => $p->where('nama', 'like', "%$v%"))
             ))
             ->orderBy('produk_id')->orderBy('id');
     }

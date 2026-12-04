@@ -2,18 +2,18 @@
 
 namespace App\Providers;
 
-use Carbon\CarbonImmutable;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\Rules\Password;
 use App\Models\User;
-use Illuminate\Support\Facades\Gate;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
-        Gate::before(fn(User $user, string $ability) => $user->aktif && $user->peran->boleh($ability) ? true : null);
+        Gate::before(fn (User $user, string $ability) => $user->aktif && $user->peran->boleh($ability) ? true : null);
 
         Event::listen(Login::class, function (Login $e) {
             if ($e->user instanceof User) {
@@ -41,8 +41,8 @@ class AppServiceProvider extends ServiceProvider
 
         VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
             return (new MailMessage)
-                ->subject('Verifikasi email Anda - ' . config('app.name'))
-                ->greeting('Halo, ' . $notifiable->name . '!')
+                ->subject('Verifikasi email Anda - '.config('app.name'))
+                ->greeting('Halo, '.$notifiable->name.'!')
                 ->line('Terima kasih sudah mendaftar di PT SinergiWarna. Klik tombol di bawah untuk memverifikasi alamat email Anda.')
                 ->action('Verifikasi Email', $url)
                 ->line('Jika Anda tidak merasa membuat akun, abaikan email ini.')
@@ -54,11 +54,11 @@ class AppServiceProvider extends ServiceProvider
                 'token' => $token,
                 'email' => $notifiable->getEmailForPasswordReset(),
             ], false));
-            $menit = config('auth.passwords.' . config('auth.defaults.passwords') . '.expire');
+            $menit = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
             return (new MailMessage)
-                ->subject('Atur ulang kata sandi - ' . config('app.name'))
-                ->greeting('Halo, ' . $notifiable->name . '!')
+                ->subject('Atur ulang kata sandi - '.config('app.name'))
+                ->greeting('Halo, '.$notifiable->name.'!')
                 ->line('Kami menerima permintaan untuk mengatur ulang kata sandi akun Anda.')
                 ->action('Atur Ulang Kata Sandi', $url)
                 ->line("Tautan ini berlaku selama {$menit} menit.")
@@ -79,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
         );
 
         Password::defaults(
-            fn(): ?Password => app()->isProduction()
+            fn (): ?Password => app()->isProduction()
                 ? Password::min(12)
                     ->mixedCase()
                     ->letters()

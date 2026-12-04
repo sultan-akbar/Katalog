@@ -12,23 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('produk', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('kategori_id')->constrained('kategori');
-    $table->string('nama', 200);
-    $table->string('slug', 220)->unique();
-    $table->string('merek', 100)->nullable();
-    $table->mediumText('deskripsi')->nullable();
-    $table->json('spesifikasi')->nullable();
-    $table->json('gambar')->nullable();
-    $table->boolean('unggulan')->default(false);
-    $table->boolean('aktif')->default(true);
-    $table->timestamps();
-    $table->softDeletes();
+            $table->id();
+            $table->foreignId('kategori_id')->constrained('kategori');
+            $table->string('nama', 200);
+            $table->string('slug', 220)->unique();
+            $table->string('merek', 100)->nullable();
+            $table->mediumText('deskripsi')->nullable();
+            $table->json('spesifikasi')->nullable();
+            $table->json('gambar')->nullable();
+            $table->boolean('unggulan')->default(false);
+            $table->boolean('aktif')->default(true);
+            $table->timestamps();
+            $table->softDeletes();
 
-    $table->index(['kategori_id', 'aktif']);
-    $table->index(['unggulan', 'aktif']);
-    $table->fullText(['nama', 'merek']);
-});
+            $table->index(['kategori_id', 'aktif']);
+            $table->index(['unggulan', 'aktif']);
+            $table->fullText(['nama', 'merek']);
+        });
     }
 
     /**

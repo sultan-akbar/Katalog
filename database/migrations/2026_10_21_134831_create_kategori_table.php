@@ -11,16 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('kategori', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('induk_id')->nullable()->constrained('kategori')->nullOnDelete();
-    $table->string('nama', 100);
-    $table->string('slug', 120)->unique();
-    $table->string('gambar_url')->nullable();
-    $table->integer('urutan')->default(0);
-    $table->boolean('aktif')->default(true);
-    $table->timestamps();
-});
+        Schema::create('kategori', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('induk_id')->nullable()->constrained('kategori')->nullOnDelete();
+            $table->string('nama', 100);
+            $table->string('slug', 120)->unique();
+            $table->string('gambar_url')->nullable();
+            $table->integer('urutan')->default(0);
+            $table->boolean('aktif')->default(true);
+            $table->timestamps();
+        });
     }
 
     /**

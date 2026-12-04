@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Pembayaran extends Model
 {
     protected $table = 'pembayaran';
+
     protected $guarded = ['id'];
+
     protected $casts = [
         'respon_tripay' => 'array',
         'payload_callback' => 'array',
