@@ -74,7 +74,7 @@ function TombolSalin({
 function KotakKode({ kode, kecil = false }: { kode: string; kecil?: boolean }) {
     return (
         <span
-            className={`min-w-0 flex-1 break-all rounded-lg border-2 border-dashed border-slate-400 bg-white text-center font-mono font-extrabold leading-tight tracking-wider text-slate-900 ${
+            className={`min-w-0 flex-1 rounded-lg border-2 border-dashed border-slate-400 bg-white text-center font-mono leading-tight font-extrabold tracking-wider break-all text-slate-900 ${
                 kecil ? 'px-2 py-1.5 text-xs' : 'px-2.5 py-2 text-sm'
             }`}
         >
@@ -85,7 +85,12 @@ function KotakKode({ kode, kecil = false }: { kode: string; kecil?: boolean }) {
 
 /* ---------- varian 1: gambar buatan sendiri ---------- */
 
-function VoucherGambar({ kode, judul, syarat, gambar }: Props & { gambar: string }) {
+function VoucherGambar({
+    kode,
+    judul,
+    syarat,
+    gambar,
+}: Props & { gambar: string }) {
     const { tersalin, salin } = useSalin(kode);
 
     return (
@@ -97,7 +102,7 @@ function VoucherGambar({ kode, judul, syarat, gambar }: Props & { gambar: string
                 decoding="async"
                 className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-2.5 pb-2.5 pt-9">
+            <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-2.5 pt-9 pb-2.5">
                 <KotakKode kode={kode} kecil />
                 <TombolSalin kode={kode} tersalin={tersalin} salin={salin} />
             </div>
@@ -135,12 +140,12 @@ function VoucherContoh({ kode, judul, syarat }: Props) {
                 >
                     <Ikon
                         aria-hidden
-                        className="absolute -right-2 -top-1 size-24 rotate-12 text-white/15 transition-transform duration-500 group-hover:rotate-[24deg] group-hover:scale-110"
+                        className="absolute -top-1 -right-2 size-24 rotate-12 text-white/15 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[24deg]"
                     />
                     <div className="relative text-[11px] font-semibold text-white/80">
                         {ongkir ? 'Gratis ongkir' : 'Potongan harga'}
                     </div>
-                    <div className="relative mt-0.5 line-clamp-2 text-[19px] font-extrabold leading-[1.15] tracking-tight">
+                    <div className="relative mt-0.5 line-clamp-2 text-[19px] leading-[1.15] font-extrabold tracking-tight">
                         {judul}
                     </div>
 
@@ -149,20 +154,24 @@ function VoucherContoh({ kode, judul, syarat }: Props) {
                         aria-hidden
                         viewBox="0 0 280 22"
                         preserveAspectRatio="none"
-                        className={`absolute left-0 top-full h-[1.35rem] w-full ${v.tetes}`}
+                        className={`absolute top-full left-0 h-[1.35rem] w-full ${v.tetes}`}
                         fill="currentColor"
                     >
                         <path d="M0 0H280V3C272 3 270 6 268 13C267 19 261 19 260 13C258 6 254 3 240 3H190C182 3 180 8 179 14C178 18 172 18 171 14C170 8 168 3 158 3H98C90 3 88 9 87 20C86 22 80 22 79 20C78 9 76 3 66 3H26C16 3 14 6 12 11C11 14 5 14 4 11C3 7 2 3 0 3Z" />
                     </svg>
                 </div>
 
-                <div className="px-4 pb-4 pt-6">
+                <div className="px-4 pt-6 pb-4">
                     <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-muted-foreground">
                         {syarat || 'Berlaku untuk semua produk'}
                     </p>
                     <div className="mt-2.5 flex items-center gap-2">
                         <KotakKode kode={kode} />
-                        <TombolSalin kode={kode} tersalin={tersalin} salin={salin} />
+                        <TombolSalin
+                            kode={kode}
+                            tersalin={tersalin}
+                            salin={salin}
+                        />
                     </div>
                 </div>
             </div>

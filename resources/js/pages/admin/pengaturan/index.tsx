@@ -1,14 +1,21 @@
-import { Head, useForm } from "@inertiajs/react";
-import { Check, ImagePlus, Plus, Trash2 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { Saklar } from "@/components/admin/kontrol";
-import { Card, Field, inputCls } from "@/components/admin/ui";
-import { Muncul } from "@/components/toko/gerak";
-import PencarianLokasi from "@/components/toko/pencarian-lokasi";
-import { useGulir } from "@/components/toko/smooth-scroll";
-import AdminLayout from "@/layouts/admin-layout";
-import { ScrollTrigger, useGSAP } from "@/lib/gerak";
+import { Head, useForm } from '@inertiajs/react';
+import { Check, ImagePlus, Plus, Trash2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+    FormEvent,
+    ReactNode,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
+import { Saklar } from '@/components/admin/kontrol';
+import { Card, Field, inputCls } from '@/components/admin/ui';
+import { Muncul } from '@/components/toko/gerak';
+import PencarianLokasi from '@/components/toko/pencarian-lokasi';
+import { useGulir } from '@/components/toko/smooth-scroll';
+import AdminLayout from '@/layouts/admin-layout';
+import { ScrollTrigger, useGSAP } from '@/lib/gerak';
 
 type TarifServer = {
     nama_zona?: string;
@@ -53,20 +60,20 @@ type Tarif = {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SEKSI = [
-    { id: "s-toko", t: "Informasi toko" },
-    { id: "s-kirim", t: "Pengiriman" },
-    { id: "s-bayar", t: "Pembayaran" },
+    { id: 's-toko', t: 'Informasi toko' },
+    { id: 's-kirim', t: 'Pengiriman' },
+    { id: 's-bayar', t: 'Pembayaran' },
 ];
 
-const teks = (v: unknown) => (v === null || v === undefined ? "" : String(v));
+const teks = (v: unknown) => (v === null || v === undefined ? '' : String(v));
 const tarifKosong = (): Tarif => ({
-    nama_zona: "",
-    kota_id_ro: "",
-    tarif_dasar: "",
-    tarif_per_kg: "0",
-    berat_gratis_gram: "0",
-    gratis_ongkir_minimal: "",
-    estimasi: "",
+    nama_zona: '',
+    kota_id_ro: '',
+    tarif_dasar: '',
+    tarif_per_kg: '0',
+    berat_gratis_gram: '0',
+    gratis_ongkir_minimal: '',
+    estimasi: '',
     aktif: true,
 });
 
@@ -85,16 +92,23 @@ function Seksi({
 }) {
     return (
         <Muncul>
-            <section id={id} className="scroll-mt-[calc(var(--admin-header,0px)+1rem)]">
+            <section
+                id={id}
+                className="scroll-mt-[calc(var(--admin-header,0px)+1rem)]"
+            >
                 <Card className="overflow-hidden">
                     <div className="flex items-center gap-3 border-b bg-muted/30 px-4 py-3 sm:px-5">
                         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
                             {no}
                         </span>
                         <div className="min-w-0">
-                            <h2 className="font-semibold leading-tight">{judul}</h2>
+                            <h2 className="leading-tight font-semibold">
+                                {judul}
+                            </h2>
                             {info && (
-                                <p className="text-xs text-muted-foreground">{info}</p>
+                                <p className="text-xs text-muted-foreground">
+                                    {info}
+                                </p>
                             )}
                         </div>
                     </div>
@@ -105,24 +119,30 @@ function Seksi({
     );
 }
 
-function TombolSimpan({ memproses, label }: { memproses: boolean; label: string }) {
+function TombolSimpan({
+    memproses,
+    label,
+}: {
+    memproses: boolean;
+    label: string;
+}) {
     return (
         <button
             disabled={memproses}
             className="w-full rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-medium text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 active:scale-95 disabled:opacity-50 sm:w-auto"
         >
-            {memproses ? "Menyimpan..." : label}
+            {memproses ? 'Menyimpan...' : label}
         </button>
     );
 }
 
-function BagianToko({ toko }: { toko: Props["toko"] }) {
+function BagianToko({ toko }: { toko: Props['toko'] }) {
     const f = useForm({
         nama: toko.nama,
-        telepon: toko.telepon ?? "",
-        whatsapp: toko.whatsapp ?? "",
-        email: toko.email ?? "",
-        alamat: toko.alamat ?? "",
+        telepon: toko.telepon ?? '',
+        whatsapp: toko.whatsapp ?? '',
+        email: toko.email ?? '',
+        alamat: toko.alamat ?? '',
         logo: null as File | null,
         hapus_logo: false,
     });
@@ -142,12 +162,12 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
 
     const simpan = (e: FormEvent) => {
         e.preventDefault();
-        f.post("/admin/pengaturan/toko", {
+        f.post('/admin/pengaturan/toko', {
             forceFormData: true,
             preserveScroll: true,
             onSuccess: () => {
-                f.setData("logo", null);
-                f.setData("hapus_logo", false);
+                f.setData('logo', null);
+                f.setData('hapus_logo', false);
             },
         });
     };
@@ -186,13 +206,18 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                                 accept="image/jpeg,image/png,image/webp"
                                 className="sr-only"
                                 onChange={(e) => {
-                                    f.setData("logo", e.target.files?.[0] ?? null);
-                                    f.setData("hapus_logo", false);
+                                    f.setData(
+                                        'logo',
+                                        e.target.files?.[0] ?? null,
+                                    );
+                                    f.setData('hapus_logo', false);
                                 }}
                             />
                         </label>
                         <div className="truncate text-xs text-muted-foreground">
-                            {f.data.logo ? f.data.logo.name : "JPG, PNG, atau WebP"}
+                            {f.data.logo
+                                ? f.data.logo.name
+                                : 'JPG, PNG, atau WebP'}
                         </div>
                         {toko.logo && (
                             <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -200,14 +225,19 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                                     type="checkbox"
                                     checked={f.data.hapus_logo}
                                     onChange={(e) =>
-                                        f.setData("hapus_logo", e.target.checked)
+                                        f.setData(
+                                            'hapus_logo',
+                                            e.target.checked,
+                                        )
                                     }
-                                />{" "}
+                                />{' '}
                                 Hapus logo
                             </label>
                         )}
                         {f.errors.logo && (
-                            <div className="text-xs text-red-600">{f.errors.logo}</div>
+                            <div className="text-xs text-red-600">
+                                {f.errors.logo}
+                            </div>
                         )}
                     </div>
                 </div>
@@ -215,7 +245,7 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                     <input
                         className={inputCls}
                         value={f.data.nama}
-                        onChange={(e) => f.setData("nama", e.target.value)}
+                        onChange={(e) => f.setData('nama', e.target.value)}
                     />
                 </Field>
                 <Field label="Email" error={f.errors.email}>
@@ -223,7 +253,7 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                         type="email"
                         className={inputCls}
                         value={f.data.email}
-                        onChange={(e) => f.setData("email", e.target.value)}
+                        onChange={(e) => f.setData('email', e.target.value)}
                     />
                 </Field>
                 <Field label="Telepon" error={f.errors.telepon}>
@@ -231,7 +261,7 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                         className={inputCls}
                         inputMode="tel"
                         value={f.data.telepon}
-                        onChange={(e) => f.setData("telepon", e.target.value)}
+                        onChange={(e) => f.setData('telepon', e.target.value)}
                     />
                 </Field>
                 <Field label="WhatsApp" error={f.errors.whatsapp}>
@@ -240,7 +270,7 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                         inputMode="tel"
                         placeholder="628123456789"
                         value={f.data.whatsapp}
-                        onChange={(e) => f.setData("whatsapp", e.target.value)}
+                        onChange={(e) => f.setData('whatsapp', e.target.value)}
                     />
                 </Field>
                 <div className="sm:col-span-2">
@@ -249,12 +279,17 @@ function BagianToko({ toko }: { toko: Props["toko"] }) {
                             rows={3}
                             className={inputCls}
                             value={f.data.alamat}
-                            onChange={(e) => f.setData("alamat", e.target.value)}
+                            onChange={(e) =>
+                                f.setData('alamat', e.target.value)
+                            }
                         />
                     </Field>
                 </div>
                 <div className="sm:col-span-2">
-                    <TombolSimpan memproses={f.processing} label="Simpan informasi toko" />
+                    <TombolSimpan
+                        memproses={f.processing}
+                        label="Simpan informasi toko"
+                    />
                 </div>
             </form>
         </Seksi>
@@ -265,7 +300,7 @@ function BagianPengiriman({
     data,
     ekspedisi,
 }: {
-    data: Props["pengiriman"];
+    data: Props['pengiriman'];
     ekspedisi: string[];
 }) {
     const f = useForm({
@@ -274,48 +309,51 @@ function BagianPengiriman({
         ekspedisi_aktif: data.ekspedisi_aktif,
         kurir_toko_aktif: data.kurir_toko_aktif,
         ambil_di_toko_aktif: data.ambil_di_toko_aktif,
-        tarif: data.tarif.map(
-            (t): Tarif => ({
-                nama_zona: teks(t.nama_zona),
-                kota_id_ro: teks(t.kota_id_ro),
-                tarif_dasar: teks(t.tarif_dasar),
-                tarif_per_kg: teks(t.tarif_per_kg ?? 0),
-                berat_gratis_gram: teks(t.berat_gratis_gram ?? 0),
-                gratis_ongkir_minimal: teks(t.gratis_ongkir_minimal),
-                estimasi: teks(t.estimasi),
-                aktif: t.aktif ?? true,
-            }),
-        ),
+        tarif: data.tarif.map((t): Tarif => ({
+            nama_zona: teks(t.nama_zona),
+            kota_id_ro: teks(t.kota_id_ro),
+            tarif_dasar: teks(t.tarif_dasar),
+            tarif_per_kg: teks(t.tarif_per_kg ?? 0),
+            berat_gratis_gram: teks(t.berat_gratis_gram ?? 0),
+            gratis_ongkir_minimal: teks(t.gratis_ongkir_minimal),
+            estimasi: teks(t.estimasi),
+            aktif: t.aktif ?? true,
+        })),
     });
     const err = (k: string) => (f.errors as Record<string, string>)[k];
 
     /* kunci stabil per zona agar animasi tambah/hapus tidak tertukar */
-    const [kunci, setKunci] = useState<number[]>(() => f.data.tarif.map((_, i) => i));
+    const [kunci, setKunci] = useState<number[]>(() =>
+        f.data.tarif.map((_, i) => i),
+    );
     const kunciBerikut = useRef(kunci.length);
 
     const toggleEks = (kode: string) =>
         f.setData(
-            "ekspedisi_aktif",
+            'ekspedisi_aktif',
             f.data.ekspedisi_aktif.includes(kode)
                 ? f.data.ekspedisi_aktif.filter((x) => x !== kode)
                 : [...f.data.ekspedisi_aktif, kode],
         );
     const ubahTarif = (i: number, patch: Partial<Tarif>) =>
         f.setData(
-            "tarif",
+            'tarif',
             f.data.tarif.map((t, x) => (x === i ? { ...t, ...patch } : t)),
         );
     const tambahZona = () => {
-        f.setData("tarif", [...f.data.tarif, tarifKosong()]);
+        f.setData('tarif', [...f.data.tarif, tarifKosong()]);
         setKunci((x) => [...x, kunciBerikut.current++]);
     };
     const hapusZona = (i: number) => {
-        f.setData("tarif", f.data.tarif.filter((_, x) => x !== i));
+        f.setData(
+            'tarif',
+            f.data.tarif.filter((_, x) => x !== i),
+        );
         setKunci((x) => x.filter((_, idx) => idx !== i));
     };
     const simpan = (e: FormEvent) => {
         e.preventDefault();
-        f.put("/admin/pengaturan/pengiriman", { preserveScroll: true });
+        f.put('/admin/pengaturan/pengiriman', { preserveScroll: true });
     };
 
     return (
@@ -351,7 +389,7 @@ function BagianPengiriman({
                             className={inputCls}
                             value={f.data.kota_asal_id_ro}
                             onChange={(e) =>
-                                f.setData("kota_asal_id_ro", e.target.value)
+                                f.setData('kota_asal_id_ro', e.target.value)
                             }
                         />
                     </Field>
@@ -364,14 +402,16 @@ function BagianPengiriman({
                             placeholder="Jakarta Timur"
                             value={f.data.kota_asal_nama}
                             onChange={(e) =>
-                                f.setData("kota_asal_nama", e.target.value)
+                                f.setData('kota_asal_nama', e.target.value)
                             }
                         />
                     </Field>
                 </div>
 
                 <div>
-                    <div className="mb-2 text-sm font-medium">Ekspedisi aktif</div>
+                    <div className="mb-2 text-sm font-medium">
+                        Ekspedisi aktif
+                    </div>
                     <div className="flex flex-wrap gap-2">
                         {ekspedisi.map((k) => {
                             const on = f.data.ekspedisi_aktif.includes(k);
@@ -382,13 +422,19 @@ function BagianPengiriman({
                                     whileTap={{ scale: 0.94 }}
                                     aria-pressed={on}
                                     onClick={() => toggleEks(k)}
-                                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm uppercase transition-colors ${on ? "border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300" : "bg-card hover:bg-muted"}`}
+                                    className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm uppercase transition-colors ${on ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300' : 'bg-card hover:bg-muted'}`}
                                 >
                                     <AnimatePresence initial={false}>
                                         {on && (
                                             <motion.span
-                                                initial={{ width: 0, opacity: 0 }}
-                                                animate={{ width: "auto", opacity: 1 }}
+                                                initial={{
+                                                    width: 0,
+                                                    opacity: 0,
+                                                }}
+                                                animate={{
+                                                    width: 'auto',
+                                                    opacity: 1,
+                                                }}
                                                 exit={{ width: 0, opacity: 0 }}
                                                 className="overflow-hidden"
                                             >
@@ -408,13 +454,13 @@ function BagianPengiriman({
                         label="Kurir toko aktif"
                         hint="Pengantaran dengan kurir sendiri"
                         nilai={f.data.kurir_toko_aktif}
-                        onChange={(v) => f.setData("kurir_toko_aktif", v)}
+                        onChange={(v) => f.setData('kurir_toko_aktif', v)}
                     />
                     <Saklar
                         label="Ambil di toko aktif"
                         hint="Pembeli mengambil sendiri"
                         nilai={f.data.ambil_di_toko_aktif}
-                        onChange={(v) => f.setData("ambil_di_toko_aktif", v)}
+                        onChange={(v) => f.setData('ambil_di_toko_aktif', v)}
                     />
                 </div>
 
@@ -425,9 +471,9 @@ function BagianPengiriman({
                                 Tarif kurir toko per zona
                             </div>
                             <div className="text-xs text-muted-foreground">
-                                Kosongkan ID lokasi agar zona berlaku untuk semua
-                                tujuan. Tarif = dasar + (kelebihan berat dari batas
-                                gratis × tarif/kg).
+                                Kosongkan ID lokasi agar zona berlaku untuk
+                                semua tujuan. Tarif = dasar + (kelebihan berat
+                                dari batas gratis × tarif/kg).
                             </div>
                         </div>
                         <button
@@ -452,21 +498,36 @@ function BagianPengiriman({
                                     layout="position"
                                     initial={{ opacity: 0, y: 16, scale: 0.98 }}
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.96, height: 0 }}
+                                    exit={{
+                                        opacity: 0,
+                                        scale: 0.96,
+                                        height: 0,
+                                    }}
                                     transition={{ duration: 0.3, ease: EASE }}
                                     className="overflow-hidden"
                                 >
                                     <div className="grid gap-3 rounded-xl border bg-muted/30 p-4 sm:grid-cols-2 lg:grid-cols-4">
-                                        <Field label="Nama zona" error={err(`tarif.${i}.nama_zona`)}>
+                                        <Field
+                                            label="Nama zona"
+                                            error={err(`tarif.${i}.nama_zona`)}
+                                        >
                                             <input
                                                 className={inputCls}
                                                 value={t.nama_zona}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { nama_zona: e.target.value })
+                                                    ubahTarif(i, {
+                                                        nama_zona:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
-                                        <Field label="Tarif dasar (Rp)" error={err(`tarif.${i}.tarif_dasar`)}>
+                                        <Field
+                                            label="Tarif dasar (Rp)"
+                                            error={err(
+                                                `tarif.${i}.tarif_dasar`,
+                                            )}
+                                        >
                                             <input
                                                 type="number"
                                                 min={0}
@@ -474,11 +535,19 @@ function BagianPengiriman({
                                                 className={inputCls}
                                                 value={t.tarif_dasar}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { tarif_dasar: e.target.value })
+                                                    ubahTarif(i, {
+                                                        tarif_dasar:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
-                                        <Field label="Tarif per kg (Rp)" error={err(`tarif.${i}.tarif_per_kg`)}>
+                                        <Field
+                                            label="Tarif per kg (Rp)"
+                                            error={err(
+                                                `tarif.${i}.tarif_per_kg`,
+                                            )}
+                                        >
                                             <input
                                                 type="number"
                                                 min={0}
@@ -486,11 +555,19 @@ function BagianPengiriman({
                                                 className={inputCls}
                                                 value={t.tarif_per_kg}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { tarif_per_kg: e.target.value })
+                                                    ubahTarif(i, {
+                                                        tarif_per_kg:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
-                                        <Field label="Berat gratis (gram)" error={err(`tarif.${i}.berat_gratis_gram`)}>
+                                        <Field
+                                            label="Berat gratis (gram)"
+                                            error={err(
+                                                `tarif.${i}.berat_gratis_gram`,
+                                            )}
+                                        >
                                             <input
                                                 type="number"
                                                 min={0}
@@ -498,11 +575,19 @@ function BagianPengiriman({
                                                 className={inputCls}
                                                 value={t.berat_gratis_gram}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { berat_gratis_gram: e.target.value })
+                                                    ubahTarif(i, {
+                                                        berat_gratis_gram:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
-                                        <Field label="Gratis ongkir min. belanja" error={err(`tarif.${i}.gratis_ongkir_minimal`)}>
+                                        <Field
+                                            label="Gratis ongkir min. belanja"
+                                            error={err(
+                                                `tarif.${i}.gratis_ongkir_minimal`,
+                                            )}
+                                        >
                                             <input
                                                 type="number"
                                                 min={0}
@@ -510,17 +595,26 @@ function BagianPengiriman({
                                                 className={inputCls}
                                                 value={t.gratis_ongkir_minimal}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { gratis_ongkir_minimal: e.target.value })
+                                                    ubahTarif(i, {
+                                                        gratis_ongkir_minimal:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
-                                        <Field label="Estimasi" error={err(`tarif.${i}.estimasi`)}>
+                                        <Field
+                                            label="Estimasi"
+                                            error={err(`tarif.${i}.estimasi`)}
+                                        >
                                             <input
                                                 className={inputCls}
                                                 placeholder="1-2 hari"
                                                 value={t.estimasi}
                                                 onChange={(e) =>
-                                                    ubahTarif(i, { estimasi: e.target.value })
+                                                    ubahTarif(i, {
+                                                        estimasi:
+                                                            e.target.value,
+                                                    })
                                                 }
                                             />
                                         </Field>
@@ -530,7 +624,11 @@ function BagianPengiriman({
                                                     <Saklar
                                                         label="Zona aktif"
                                                         nilai={t.aktif}
-                                                        onChange={(v) => ubahTarif(i, { aktif: v })}
+                                                        onChange={(v) =>
+                                                            ubahTarif(i, {
+                                                                aktif: v,
+                                                            })
+                                                        }
                                                     />
                                                 </div>
                                                 <button
@@ -550,17 +648,20 @@ function BagianPengiriman({
                     </div>
                 </div>
 
-                <TombolSimpan memproses={f.processing} label="Simpan pengiriman" />
+                <TombolSimpan
+                    memproses={f.processing}
+                    label="Simpan pengiriman"
+                />
             </form>
         </Seksi>
     );
 }
 
-function BagianPembayaran({ data }: { data: Props["pembayaran"] }) {
+function BagianPembayaran({ data }: { data: Props['pembayaran'] }) {
     const f = useForm({ jam_batas_bayar: String(data.jam_batas_bayar) });
     const simpan = (e: FormEvent) => {
         e.preventDefault();
-        f.put("/admin/pengaturan/pembayaran", { preserveScroll: true });
+        f.put('/admin/pengaturan/pembayaran', { preserveScroll: true });
     };
 
     return (
@@ -572,7 +673,10 @@ function BagianPembayaran({ data }: { data: Props["pembayaran"] }) {
         >
             <form onSubmit={simpan} className="flex flex-wrap items-end gap-4">
                 <div className="w-full sm:max-w-xs">
-                    <Field label="Batas waktu bayar (jam)" error={f.errors.jam_batas_bayar}>
+                    <Field
+                        label="Batas waktu bayar (jam)"
+                        error={f.errors.jam_batas_bayar}
+                    >
                         <input
                             type="number"
                             min={1}
@@ -580,7 +684,9 @@ function BagianPembayaran({ data }: { data: Props["pembayaran"] }) {
                             inputMode="numeric"
                             className={inputCls}
                             value={f.data.jam_batas_bayar}
-                            onChange={(e) => f.setData("jam_batas_bayar", e.target.value)}
+                            onChange={(e) =>
+                                f.setData('jam_batas_bayar', e.target.value)
+                            }
                         />
                     </Field>
                 </div>
@@ -594,7 +700,12 @@ function BagianPembayaran({ data }: { data: Props["pembayaran"] }) {
     );
 }
 
-export default function Pengaturan({ toko, pengiriman, pembayaran, ekspedisi }: Props) {
+export default function Pengaturan({
+    toko,
+    pengiriman,
+    pembayaran,
+    ekspedisi,
+}: Props) {
     const gulir = useGulir();
     const [aktif, setAktif] = useState(SEKSI[0].id);
 
@@ -603,8 +714,8 @@ export default function Pengaturan({ toko, pengiriman, pembayaran, ekspedisi }: 
         SEKSI.forEach((s) => {
             ScrollTrigger.create({
                 trigger: `#${s.id}`,
-                start: "top 45%",
-                end: "bottom 45%",
+                start: 'top 45%',
+                end: 'bottom 45%',
                 onToggle: (self) => {
                     if (self.isActive) setAktif(s.id);
                 },
@@ -618,7 +729,9 @@ export default function Pengaturan({ toko, pengiriman, pembayaran, ekspedisi }: 
 
             <Muncul y={12}>
                 <div className="mb-5">
-                    <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Pengaturan</h1>
+                    <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
+                        Pengaturan
+                    </h1>
                     <p className="text-sm text-muted-foreground">
                         Konfigurasi toko, pengiriman, dan pembayaran.
                     </p>
@@ -633,12 +746,16 @@ export default function Pengaturan({ toko, pengiriman, pembayaran, ekspedisi }: 
                                 key={s.id}
                                 type="button"
                                 onClick={() => gulir(`#${s.id}`, -24)}
-                                className={`relative flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${aktif === s.id ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground hover:text-foreground"}`}
+                                className={`relative flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${aktif === s.id ? 'text-blue-600 dark:text-blue-400' : 'text-muted-foreground hover:text-foreground'}`}
                             >
                                 {aktif === s.id && (
                                     <motion.span
                                         layoutId="nav-seksi-pengaturan"
-                                        transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                                        transition={{
+                                            type: 'spring',
+                                            stiffness: 500,
+                                            damping: 38,
+                                        }}
                                         className="absolute inset-0 rounded-lg bg-blue-600/10"
                                     />
                                 )}

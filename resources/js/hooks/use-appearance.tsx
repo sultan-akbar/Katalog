@@ -7,7 +7,9 @@ const BAWAAN: Appearance = 'light';
 const pendengar = new Set<() => void>();
 
 const mediaQuery = () =>
-    typeof window === 'undefined' ? null : window.matchMedia('(prefers-color-scheme: dark)');
+    typeof window === 'undefined'
+        ? null
+        : window.matchMedia('(prefers-color-scheme: dark)');
 
 const baca = (): Appearance => {
     if (typeof window === 'undefined') return BAWAAN;
@@ -33,7 +35,9 @@ const beritahu = () => pendengar.forEach((fn) => fn());
 
 const langganan = (fn: () => void) => {
     pendengar.add(fn);
-    return () => { pendengar.delete(fn); };
+    return () => {
+        pendengar.delete(fn);
+    };
 };
 
 export function initializeTheme() {
@@ -56,5 +60,9 @@ export function useAppearance() {
         beritahu();
     }, []);
 
-    return { appearance, resolvedAppearance: resolusi(appearance), updateAppearance } as const;
+    return {
+        appearance,
+        resolvedAppearance: resolusi(appearance),
+        updateAppearance,
+    } as const;
 }

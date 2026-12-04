@@ -33,7 +33,10 @@ export function useAngka(target: number, ms = 450) {
     const dari = useRef(target);
 
     useEffect(() => {
-        if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (
+            typeof window === 'undefined' ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
             dari.current = target;
             setN(target);
             return;
@@ -56,10 +59,22 @@ export function useAngka(target: number, ms = 450) {
 }
 
 /* hitung mundur batas bayar */
-export function Hitung({ batas, kelas = '' }: { batas: string; kelas?: string }) {
+export function Hitung({
+    batas,
+    kelas = '',
+}: {
+    batas: string;
+    kelas?: string;
+}) {
     const [sisa, setSisa] = useState<number | null>(null);
     useEffect(() => {
-        const hitung = () => setSisa(Math.max(0, Math.floor((Date.parse(batas) - Date.now()) / 1000)));
+        const hitung = () =>
+            setSisa(
+                Math.max(
+                    0,
+                    Math.floor((Date.parse(batas) - Date.now()) / 1000),
+                ),
+            );
         hitung();
         const t = setInterval(hitung, 1000);
         return () => clearInterval(t);
@@ -68,7 +83,8 @@ export function Hitung({ batas, kelas = '' }: { batas: string; kelas?: string })
     const dua = (n: number) => String(n).padStart(2, '0');
     return (
         <span className={`font-mono font-extrabold tabular-nums ${kelas}`}>
-            {dua(Math.floor(sisa / 3600))}:{dua(Math.floor((sisa % 3600) / 60))}:{dua(sisa % 60)}
+            {dua(Math.floor(sisa / 3600))}:{dua(Math.floor((sisa % 3600) / 60))}
+            :{dua(sisa % 60)}
         </span>
     );
 }
@@ -87,7 +103,13 @@ export function langkahPesanan(status: string): number {
 
 const LANGKAH = ['Bayar', 'Diproses', 'Dikirim', 'Selesai'];
 
-export function JejakPesanan({ status, gelap = false }: { status: string; gelap?: boolean }) {
+export function JejakPesanan({
+    status,
+    gelap = false,
+}: {
+    status: string;
+    gelap?: boolean;
+}) {
     const c = langkahPesanan(status);
     const [siap, setSiap] = useState(false);
     useEffect(() => {
@@ -109,24 +131,37 @@ export function JejakPesanan({ status, gelap = false }: { status: string; gelap?
                 return (
                     <li key={l} className="relative flex-1 last:flex-none">
                         <span className="relative block size-3.5">
-                            {sekarang && <span className={`hs-denyut absolute inset-0 rounded-full ${kini}`} />}
+                            {sekarang && (
+                                <span
+                                    className={`hs-denyut absolute inset-0 rounded-full ${kini}`}
+                                />
+                            )}
                             <span
                                 className={`relative block size-full rounded-full transition-colors duration-500 ${selesai ? sudah : sekarang ? kini : belum}`}
                             />
                         </span>
                         {i < LANGKAH.length - 1 && (
-                            <span className={`absolute left-4 right-1 top-[6px] h-0.5 overflow-hidden rounded-full ${jalur}`}>
+                            <span
+                                className={`absolute top-[6px] right-1 left-4 h-0.5 overflow-hidden rounded-full ${jalur}`}
+                            >
                                 <span
                                     className={`block size-full origin-left transition-transform duration-700 ${sudah}`}
-                                    style={{ transform: `scaleX(${siap && selesai ? 1 : 0})`, transitionDelay: `${i * 140}ms` }}
+                                    style={{
+                                        transform: `scaleX(${siap && selesai ? 1 : 0})`,
+                                        transitionDelay: `${i * 140}ms`,
+                                    }}
                                 />
                             </span>
                         )}
                         <span
                             className={`mt-1.5 block text-[10px] font-semibold ${
                                 selesai || sekarang
-                                    ? gelap ? 'text-white' : 'text-foreground'
-                                    : gelap ? 'text-white/60' : 'text-muted-foreground'
+                                    ? gelap
+                                        ? 'text-white'
+                                        : 'text-foreground'
+                                    : gelap
+                                      ? 'text-white/60'
+                                      : 'text-muted-foreground'
                             }`}
                         >
                             {l}
@@ -161,15 +196,22 @@ export function Panel({
     children: ReactNode;
 }) {
     return (
-        <section className={`rounded-2xl border bg-card p-4 shadow-sm ${kelas}`}>
+        <section
+            className={`rounded-2xl border bg-card p-4 shadow-sm ${kelas}`}
+        >
             <div className="mb-3 flex items-center gap-2.5">
-                <span className={`flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm ${warna}`}>
+                <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm ${warna}`}
+                >
                     <Ikon className="size-4" />
                 </span>
                 <h2 className="flex-1 font-bold tracking-tight">{judul}</h2>
                 {kanan}
                 {selesai && (
-                    <span key="ok" className="hs-pop flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white">
+                    <span
+                        key="ok"
+                        className="hs-pop flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white"
+                    >
                         <Check className="size-3 [stroke-width:3.5]" />
                     </span>
                 )}
@@ -186,7 +228,8 @@ export function TepiStruk() {
             aria-hidden
             className="h-1.5 w-full"
             style={{
-                background: 'conic-gradient(from -45deg at 50% 100%, var(--color-card) 90deg, transparent 0)',
+                background:
+                    'conic-gradient(from -45deg at 50% 100%, var(--color-card) 90deg, transparent 0)',
                 backgroundSize: '12px 6px',
             }}
         />
@@ -194,7 +237,13 @@ export function TepiStruk() {
 }
 
 /* tombol salin dengan umpan balik */
-export function SalinKecil({ teks, label = 'Salin' }: { teks: string; label?: string }) {
+export function SalinKecil({
+    teks,
+    label = 'Salin',
+}: {
+    teks: string;
+    label?: string;
+}) {
     const [ok, setOk] = useState(false);
     useEffect(() => {
         if (!ok) return;
@@ -214,10 +263,14 @@ export function SalinKecil({ teks, label = 'Salin' }: { teks: string; label?: st
             type="button"
             onClick={() => void salin()}
             className={`flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold transition duration-200 active:scale-90 ${
-                ok ? 'bg-emerald-600 text-white' : 'bg-sw-biru/10 text-sw-biru hover:bg-sw-biru hover:text-white'
+                ok
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-sw-biru/10 text-sw-biru hover:bg-sw-biru hover:text-white'
             }`}
         >
-            {ok ? <Check key="y" className="hs-pop size-3.5 [stroke-width:3]" /> : null}
+            {ok ? (
+                <Check key="y" className="hs-pop size-3.5 [stroke-width:3]" />
+            ) : null}
             {ok ? 'Tersalin' : label}
         </button>
     );

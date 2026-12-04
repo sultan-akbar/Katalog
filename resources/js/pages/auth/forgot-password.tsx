@@ -1,6 +1,12 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEvent, ReactNode } from 'react';
-import { Bidang, Judul, Masukan, Pesan, TombolAuth } from '@/components/auth/bidang';
+import {
+    Bidang,
+    Judul,
+    Masukan,
+    Pesan,
+    TombolAuth,
+} from '@/components/auth/bidang';
 import AuthMerek from '@/layouts/auth-merek';
 
 export default function ForgotPassword({ status }: { status?: string }) {
@@ -14,19 +20,41 @@ export default function ForgotPassword({ status }: { status?: string }) {
     return (
         <>
             <Head title="Lupa kata sandi" />
-            <Judul judul="Lupa kata sandi?" teks="Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sandi baru." />
-            {status && <Pesan>Tautan reset kata sandi sudah dikirim ke email Anda. Periksa juga folder Spam.</Pesan>}
+            <Judul
+                judul="Lupa kata sandi?"
+                teks="Masukkan email akun Anda. Kami akan mengirim tautan untuk membuat kata sandi baru."
+            />
+            {status && (
+                <Pesan>
+                    Tautan reset kata sandi sudah dikirim ke email Anda. Periksa
+                    juga folder Spam.
+                </Pesan>
+            )}
 
             <form onSubmit={kirim} className="space-y-4">
                 <Bidang id="email" label="Email" error={f.errors.email}>
-                    <Masukan id="email" type="email" inputMode="email" autoComplete="email" autoFocus required
-                        placeholder="nama@email.com" value={f.data.email} onChange={(e) => f.setData('email', e.target.value)} />
+                    <Masukan
+                        id="email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        autoFocus
+                        required
+                        placeholder="nama@email.com"
+                        value={f.data.email}
+                        onChange={(e) => f.setData('email', e.target.value)}
+                    />
                 </Bidang>
-                <TombolAuth loading={f.processing}>Kirim tautan reset</TombolAuth>
+                <TombolAuth loading={f.processing}>
+                    Kirim tautan reset
+                </TombolAuth>
             </form>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
-                Ingat kata sandi? <Link href="/login" className="font-bold text-sw-merah">Kembali masuk</Link>
+                Ingat kata sandi?{' '}
+                <Link href="/login" className="font-bold text-sw-merah">
+                    Kembali masuk
+                </Link>
             </p>
         </>
     );

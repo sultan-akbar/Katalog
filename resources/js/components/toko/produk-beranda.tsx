@@ -43,10 +43,12 @@ function Chip({
             href={`/shop?kategori=${slug}`}
             className="group relative block w-36 shrink-0 snap-start overflow-hidden rounded-xl border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_22px_-12px_rgba(15,42,92,0.5)] focus-visible:outline-2 focus-visible:outline-sw-biru md:w-auto"
         >
-            <div className={`relative h-16 overflow-hidden bg-gradient-to-br ${warna}`}>
+            <div
+                className={`relative h-16 overflow-hidden bg-gradient-to-br ${warna}`}
+            >
                 <span
                     aria-hidden
-                    className="pointer-events-none absolute -bottom-5 -right-1 select-none text-[4.75rem] font-black leading-none text-white/15 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
+                    className="pointer-events-none absolute -right-1 -bottom-5 text-[4.75rem] leading-none font-black text-white/15 transition-transform duration-500 select-none group-hover:scale-110 group-hover:-rotate-12"
                 >
                     {nama.charAt(0).toUpperCase()}
                 </span>
@@ -57,7 +59,9 @@ function Chip({
                 />
             </div>
             <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                <span className="line-clamp-1 text-[13px] font-bold">{nama}</span>
+                <span className="line-clamp-1 text-[13px] font-bold">
+                    {nama}
+                </span>
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-sw-merah group-hover:text-white">
                     <ChevronRight className="size-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
@@ -70,13 +74,14 @@ export default function ProdukBeranda({ kategori, unggulan, terbaru }: Props) {
     if (terbaru.length === 0 && unggulan.length === 0) {
         return (
             <div className="group flex flex-col items-center gap-3 rounded-2xl border border-dashed p-10 text-center">
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-sw-merah/10 text-sw-merah transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                <span className="flex size-14 items-center justify-center rounded-2xl bg-sw-merah/10 text-sw-merah transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12">
                     <PaintBucket className="size-7" />
                 </span>
                 <div>
                     <div className="text-sm font-bold">Rak masih kosong</div>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                        Produk cat sedang disiapkan, silakan cek lagi sebentar lagi.
+                        Produk cat sedang disiapkan, silakan cek lagi sebentar
+                        lagi.
                     </p>
                 </div>
             </div>
@@ -87,7 +92,6 @@ export default function ProdukBeranda({ kategori, unggulan, terbaru }: Props) {
 
     return (
         <div className="space-y-6">
-
             {unggulan.length > 0 && (
                 <div>
                     <SubJudul>Pilihan unggulan</SubJudul>

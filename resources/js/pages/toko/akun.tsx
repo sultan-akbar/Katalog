@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from "@inertiajs/react";
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ChevronRight,
     Download,
@@ -11,17 +11,17 @@ import {
     Package,
     ShieldCheck,
     UserRound,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { motion } from "motion/react";
-import { ReactNode } from "react";
-import FooterToko from "@/components/toko/footer-toko";
-import { Butir, Daftar, Muncul } from "@/components/toko/gerak";
-import { GayaHias } from "@/components/toko/hias";
-import type { TokoInfo } from "@/components/toko/tipe";
-import { usePwaInstall } from "@/hooks/use-pwa-install";
-import StoreLayout from "@/layouts/store-layout";
-import { nomorWa } from "@/lib/format";
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ReactNode } from 'react';
+import FooterToko from '@/components/toko/footer-toko';
+import { Butir, Daftar, Muncul } from '@/components/toko/gerak';
+import { GayaHias } from '@/components/toko/hias';
+import type { TokoInfo } from '@/components/toko/tipe';
+import { usePwaInstall } from '@/hooks/use-pwa-install';
+import StoreLayout from '@/layouts/store-layout';
+import { nomorWa } from '@/lib/format';
 
 type Pengguna = { name: string; email: string; peran: string } | null;
 
@@ -32,7 +32,7 @@ function Baris({
     onClick,
     segera,
     merah,
-    warna = "bg-sw-biru/10 text-sw-biru",
+    warna = 'bg-sw-biru/10 text-sw-biru',
 }: {
     ikon: LucideIcon;
     label: string;
@@ -45,12 +45,12 @@ function Baris({
     const isi = (
         <>
             <span
-                className={`flex size-9 items-center justify-center rounded-xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${merah ? "bg-sw-merah/10 text-sw-merah" : warna}`}
+                className={`flex size-9 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110 group-hover:-rotate-6 ${merah ? 'bg-sw-merah/10 text-sw-merah' : warna}`}
             >
                 <Ikon className="size-[18px]" />
             </span>
             <span
-                className={`flex-1 text-left text-sm font-medium ${merah ? "text-sw-merah" : ""}`}
+                className={`flex-1 text-left text-sm font-medium ${merah ? 'text-sw-merah' : ''}`}
             >
                 {label}
             </span>
@@ -66,7 +66,7 @@ function Baris({
         </>
     );
     const cls =
-        "group relative flex w-full items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-muted/60 active:bg-muted";
+        'group relative flex w-full items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-muted/60 active:bg-muted';
     if (segera)
         return (
             <div aria-disabled className={`${cls} opacity-60`}>
@@ -117,7 +117,7 @@ function Pintasan({
             className="group flex h-full flex-col items-center gap-2 rounded-2xl border bg-card p-3.5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_22px_-12px_rgba(15,42,92,0.45)] active:scale-95"
         >
             <span
-                className={`flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md transition duration-300 group-hover:-rotate-6 group-hover:scale-110 ${warna}`}
+                className={`flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md transition duration-300 group-hover:scale-110 group-hover:-rotate-6 ${warna}`}
             >
                 <Ikon className="size-6" />
             </span>
@@ -137,15 +137,15 @@ export default function Akun({
     }>().props;
     const user = auth.user;
     const { bisaPasang, pasang } = usePwaInstall();
-    const wa = toko?.whatsapp ? nomorWa(toko.whatsapp) : "";
+    const wa = toko?.whatsapp ? nomorWa(toko.whatsapp) : '';
     const inisial = user
         ? user.name
-              .split(" ")
+              .split(' ')
               .map((s) => s[0])
               .slice(0, 2)
-              .join("")
+              .join('')
               .toUpperCase()
-        : "";
+        : '';
 
     return (
         <>
@@ -155,15 +155,29 @@ export default function Akun({
                 {user ? (
                     <Muncul y={20}>
                         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sw-navy via-sw-biru to-sw-merah p-5 text-white shadow-lg shadow-sw-navy/25 md:p-7">
-                            <div aria-hidden className="absolute -right-8 -top-8 size-36 rounded-full bg-white/10" />
-                            <div aria-hidden className="absolute -bottom-12 left-1/4 size-28 rounded-full bg-sw-merah/40 blur-2xl" />
+                            <div
+                                aria-hidden
+                                className="absolute -top-8 -right-8 size-36 rounded-full bg-white/10"
+                            />
+                            <div
+                                aria-hidden
+                                className="absolute -bottom-12 left-1/4 size-28 rounded-full bg-sw-merah/40 blur-2xl"
+                            />
                             <div className="relative flex items-center gap-4">
                                 <div className="relative">
-                                    <span aria-hidden className="hs-denyut absolute inset-0 rounded-full bg-white/60" />
+                                    <span
+                                        aria-hidden
+                                        className="hs-denyut absolute inset-0 rounded-full bg-white/60"
+                                    />
                                     <motion.div
                                         initial={{ scale: 0.6, opacity: 0 }}
                                         animate={{ scale: 1, opacity: 1 }}
-                                        transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
+                                        transition={{
+                                            type: 'spring',
+                                            stiffness: 300,
+                                            damping: 18,
+                                            delay: 0.1,
+                                        }}
                                         className="relative flex size-16 items-center justify-center rounded-full bg-white text-xl font-extrabold text-sw-merah shadow-lg ring-4 ring-white/30 md:size-20 md:text-2xl"
                                     >
                                         {inisial}
@@ -176,7 +190,7 @@ export default function Akun({
                                     <div className="truncate text-sm text-white/80 md:text-base">
                                         {user.email}
                                     </div>
-                                    {user.peran !== "pelanggan" && (
+                                    {user.peran !== 'pelanggan' && (
                                         <span className="mt-1.5 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold capitalize backdrop-blur">
                                             {user.peran}
                                         </span>
@@ -188,16 +202,25 @@ export default function Akun({
                 ) : (
                     <Muncul y={20}>
                         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sw-navy via-sw-biru to-sw-merah p-6 text-white shadow-lg shadow-sw-navy/25 md:p-8">
-                            <div aria-hidden className="absolute -right-8 -top-8 size-36 rounded-full bg-white/10" />
-                            <span aria-hidden className="hs-goyang absolute right-6 top-6 size-3.5 rounded-full bg-sw-merah shadow-lg" />
-                            <span aria-hidden className="absolute bottom-6 right-16 size-2.5 rounded-full bg-white/60" />
+                            <div
+                                aria-hidden
+                                className="absolute -top-8 -right-8 size-36 rounded-full bg-white/10"
+                            />
+                            <span
+                                aria-hidden
+                                className="hs-goyang absolute top-6 right-6 size-3.5 rounded-full bg-sw-merah shadow-lg"
+                            />
+                            <span
+                                aria-hidden
+                                className="absolute right-16 bottom-6 size-2.5 rounded-full bg-white/60"
+                            />
                             <div className="relative">
-                                <div className="text-xl font-extrabold leading-tight tracking-tight md:text-3xl">
+                                <div className="text-xl leading-tight font-extrabold tracking-tight md:text-3xl">
                                     Masuk untuk belanja lebih cepat
                                 </div>
                                 <p className="mt-1.5 max-w-xs text-sm text-white/85 md:max-w-md md:text-base">
-                                    Lihat pesanan, simpan alamat, dan checkout tanpa
-                                    isi ulang data.
+                                    Lihat pesanan, simpan alamat, dan checkout
+                                    tanpa isi ulang data.
                                 </p>
                                 <div className="mt-5 flex gap-2 md:max-w-sm">
                                     <Link
@@ -221,13 +244,28 @@ export default function Akun({
                 {user && (
                     <Daftar className="grid grid-cols-3 gap-2.5 md:gap-4">
                         <Butir className="h-full">
-                            <Pintasan ikon={Package} label="Pesanan" href="/pesanan-saya" warna="from-sw-merah to-sw-merah-tua" />
+                            <Pintasan
+                                ikon={Package}
+                                label="Pesanan"
+                                href="/pesanan-saya"
+                                warna="from-sw-merah to-sw-merah-tua"
+                            />
                         </Butir>
                         <Butir className="h-full">
-                            <Pintasan ikon={MapPin} label="Alamat" href="/akun/alamat" warna="from-sw-biru to-sw-navy" />
+                            <Pintasan
+                                ikon={MapPin}
+                                label="Alamat"
+                                href="/akun/alamat"
+                                warna="from-sw-biru to-sw-navy"
+                            />
                         </Butir>
                         <Butir className="h-full">
-                            <Pintasan ikon={UserRound} label="Profil" href="/akun/profil" warna="from-sw-merah-tua to-sw-navy" />
+                            <Pintasan
+                                ikon={UserRound}
+                                label="Profil"
+                                href="/akun/profil"
+                                warna="from-sw-merah-tua to-sw-navy"
+                            />
                         </Butir>
                     </Daftar>
                 )}
@@ -239,7 +277,10 @@ export default function Akun({
                             onClick={pasang}
                             className="group relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl border bg-card p-4 text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md"
                         >
-                            <span aria-hidden className="absolute -left-6 -top-6 size-20 rounded-full bg-sw-merah/10 transition-transform duration-700 group-hover:scale-[6]" />
+                            <span
+                                aria-hidden
+                                className="absolute -top-6 -left-6 size-20 rounded-full bg-sw-merah/10 transition-transform duration-700 group-hover:scale-[6]"
+                            />
                             <span className="relative flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sw-merah to-sw-merah-tua text-white shadow-md">
                                 <Download className="size-5 transition-transform duration-300 group-hover:translate-y-0.5" />
                             </span>
@@ -270,7 +311,7 @@ export default function Akun({
                                 label="Tampilan"
                                 href="/akun/tampilan"
                             />
-                            {user.peran !== "pelanggan" && (
+                            {user.peran !== 'pelanggan' && (
                                 <Baris
                                     ikon={LayoutDashboard}
                                     label="Dashboard admin"
@@ -291,7 +332,7 @@ export default function Akun({
                                 rel="noopener noreferrer"
                                 className="group flex w-full items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-emerald-500/5 active:bg-muted"
                             >
-                                <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                                <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 transition duration-300 group-hover:scale-110 group-hover:-rotate-6">
                                     <MessageCircle className="size-[18px]" />
                                 </span>
                                 <span className="flex-1 text-sm font-medium">
@@ -313,7 +354,7 @@ export default function Akun({
                                 ikon={LogOut}
                                 label="Keluar"
                                 merah
-                                onClick={() => router.post("/logout")}
+                                onClick={() => router.post('/logout')}
                             />
                         )}
                     </Grup>

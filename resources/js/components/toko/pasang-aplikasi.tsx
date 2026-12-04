@@ -47,16 +47,23 @@ function hitungMode(): Mode {
     const ua = navigator.userAgent;
     const ios = /iphone|ipad|ipod/i.test(ua);
     if (ios) {
-        const safari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+        const safari =
+            /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
         return safari ? 'ios' : 'ios-lain';
     }
     return 'manual';
 }
 
-function Langkah({ ikon, children }: { ikon: React.ReactNode; children: React.ReactNode }) {
+function Langkah({
+    ikon,
+    children,
+}: {
+    ikon: React.ReactNode;
+    children: React.ReactNode;
+}) {
     return (
         <li className="flex items-center gap-2.5 rounded-xl bg-white/10 px-3 py-2.5">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white/20 text-sm font-bold leading-none">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white/20 text-sm leading-none font-bold">
                 {ikon}
             </span>
             <span>{children}</span>
@@ -139,7 +146,7 @@ export default function PasangAplikasi() {
 
             <div
                 aria-hidden
-                className="pointer-events-none absolute -right-8 -top-10 size-36 rounded-full bg-sw-merah/60 blur-2xl transition-transform duration-700 group-hover:scale-125"
+                className="pointer-events-none absolute -top-10 -right-8 size-36 rounded-full bg-sw-merah/60 blur-2xl transition-transform duration-700 group-hover:scale-125"
             />
             <div
                 aria-hidden
@@ -152,19 +159,19 @@ export default function PasangAplikasi() {
                     <div className="relative shrink-0">
                         <span
                             aria-hidden
-                            className="swp-tetes absolute left-1/2 top-2 z-20 -ml-1.5 block h-3.5 w-3 rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-sw-merah"
+                            className="swp-tetes absolute top-2 left-1/2 z-20 -ml-1.5 block h-3.5 w-3 rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-sw-merah"
                         />
                         <span
                             aria-hidden
                             className="swp-cincin absolute inset-0 rounded-2xl ring-2 ring-white/60"
                         />
-                        <span className="swp-ikon flex size-14 items-center justify-center rounded-2xl bg-white shadow-lg ring-1 ring-black/5 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 sm:size-16">
+                        <span className="swp-ikon flex size-14 items-center justify-center rounded-2xl bg-white shadow-lg ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6 sm:size-16">
                             <Logo varian="ikon" className="h-8 w-auto sm:h-9" />
                         </span>
                     </div>
 
                     <div className="min-w-0">
-                        <h3 className="text-base font-extrabold leading-tight tracking-tight sm:text-[17px] md:text-lg">
+                        <h3 className="text-base leading-tight font-extrabold tracking-tight sm:text-[17px] md:text-lg">
                             Belanja cat cukup sekali tap
                         </h3>
                         <p className="mt-1 text-xs leading-relaxed text-white/80 sm:text-[13px]">
@@ -178,7 +185,7 @@ export default function PasangAplikasi() {
                     type="button"
                     onClick={pasang}
                     aria-expanded={butuhPanduan ? panduan : undefined}
-                    className="swp-btn relative inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-6 text-sm font-extrabold text-sw-merah shadow-lg transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto md:px-8"
+                    className="swp-btn relative inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-6 text-sm font-extrabold text-sw-merah shadow-lg transition duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 active:scale-[0.97] md:w-auto md:px-8"
                 >
                     <span
                         aria-hidden
@@ -186,7 +193,9 @@ export default function PasangAplikasi() {
                     />
                     <Download className="swp-panah relative size-4" />
                     <span className="relative">
-                        {butuhPanduan ? 'Lihat cara memasang' : 'install aplikasi'}
+                        {butuhPanduan
+                            ? 'Lihat cara memasang'
+                            : 'install aplikasi'}
                     </span>
                 </button>
             </div>
@@ -223,7 +232,9 @@ export default function PasangAplikasi() {
                                     Buka menu browser (titik tiga atau ikon
                                     menu)
                                 </Langkah>
-                                <Langkah ikon={<Download className="size-3.5" />}>
+                                <Langkah
+                                    ikon={<Download className="size-3.5" />}
+                                >
                                     Pilih Instal aplikasi atau Tambahkan ke
                                     layar utama
                                 </Langkah>

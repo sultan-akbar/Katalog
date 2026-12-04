@@ -1,19 +1,19 @@
-import { Link, usePage } from "@inertiajs/react";
-import { CheckCircle2, X, XCircle } from "lucide-react";
-import { PropsWithChildren } from "react";
+import { Link, usePage } from '@inertiajs/react';
+import { CheckCircle2, X, XCircle } from 'lucide-react';
+import { PropsWithChildren } from 'react';
 
 export const rupiah = (n: number | string | null) =>
-    new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
+    new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
         maximumFractionDigits: 0,
     }).format(Number(n ?? 0));
 
 export const inputCls =
-    "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none transition placeholder:text-muted-foreground focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30";
+    'w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none transition placeholder:text-muted-foreground focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30';
 
 export function Card({
-    className = "",
+    className = '',
     children,
 }: PropsWithChildren<{ className?: string }>) {
     return (
@@ -51,8 +51,8 @@ export function Flash() {
         <div
             className={`mb-5 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${
                 gagal
-                    ? "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400"
-                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                    ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400'
+                    : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
             }`}
         >
             {gagal ? (
@@ -67,34 +67,34 @@ export function Flash() {
 
 const STATUS: Record<string, [string, string]> = {
     menunggu_pembayaran: [
-        "Menunggu bayar",
-        "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+        'Menunggu bayar',
+        'bg-amber-500/10 text-amber-700 dark:text-amber-400',
     ],
-    dibayar: ["Dibayar", "bg-blue-500/10 text-blue-700 dark:text-blue-400"],
+    dibayar: ['Dibayar', 'bg-blue-500/10 text-blue-700 dark:text-blue-400'],
     diproses: [
-        "Diproses",
-        "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
+        'Diproses',
+        'bg-indigo-500/10 text-indigo-700 dark:text-indigo-400',
     ],
-    dikirim: ["Dikirim", "bg-sky-500/10 text-sky-700 dark:text-sky-400"],
+    dikirim: ['Dikirim', 'bg-sky-500/10 text-sky-700 dark:text-sky-400'],
     selesai: [
-        "Selesai",
-        "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+        'Selesai',
+        'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
     ],
-    dibatalkan: ["Dibatalkan", "bg-red-500/10 text-red-700 dark:text-red-400"],
+    dibatalkan: ['Dibatalkan', 'bg-red-500/10 text-red-700 dark:text-red-400'],
     kedaluwarsa: [
-        "Kedaluwarsa",
-        "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
+        'Kedaluwarsa',
+        'bg-zinc-500/10 text-zinc-600 dark:text-zinc-400',
     ],
     dikembalikan: [
-        "Dikembalikan",
-        "bg-orange-500/10 text-orange-700 dark:text-orange-400",
+        'Dikembalikan',
+        'bg-orange-500/10 text-orange-700 dark:text-orange-400',
     ],
 };
 
 export function StatusBadge({ status }: { status: string }) {
     const [label, cls] = STATUS[status] ?? [
         status,
-        "bg-muted text-muted-foreground",
+        'bg-muted text-muted-foreground',
     ];
     return (
         <span
@@ -110,7 +110,7 @@ export type Paginator<T> = {
     links: { url: string | null; label: string; active: boolean }[];
 };
 
-export function Pagination({ links }: { links: Paginator<unknown>["links"] }) {
+export function Pagination({ links }: { links: Paginator<unknown>['links'] }) {
     if (links.length <= 3) return null;
     return (
         <div className="mt-4 flex flex-wrap gap-1">
@@ -120,7 +120,7 @@ export function Pagination({ links }: { links: Paginator<unknown>["links"] }) {
                         key={i}
                         href={l.url}
                         preserveScroll
-                        className={`rounded-lg border px-3 py-1 text-sm ${l.active ? "border-blue-600 bg-blue-600 text-white" : "bg-card hover:bg-muted"}`}
+                        className={`rounded-lg border px-3 py-1 text-sm ${l.active ? 'border-blue-600 bg-blue-600 text-white' : 'bg-card hover:bg-muted'}`}
                         dangerouslySetInnerHTML={{ __html: l.label }}
                     />
                 ) : (
@@ -139,7 +139,7 @@ export function Modal({
     buka,
     tutup,
     judul,
-    lebar = "max-w-md",
+    lebar = 'max-w-md',
     children,
 }: PropsWithChildren<{
     buka: boolean;
@@ -174,28 +174,28 @@ export function Modal({
 
 export const JENIS_MUTASI: Record<string, [string, string]> = {
     barang_masuk: [
-        "Barang masuk",
-        "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+        'Barang masuk',
+        'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
     ],
-    penjualan: ["Penjualan", "bg-blue-500/10 text-blue-700 dark:text-blue-400"],
-    tahan: ["Ditahan", "bg-amber-500/10 text-amber-700 dark:text-amber-400"],
+    penjualan: ['Penjualan', 'bg-blue-500/10 text-blue-700 dark:text-blue-400'],
+    tahan: ['Ditahan', 'bg-amber-500/10 text-amber-700 dark:text-amber-400'],
     lepas_tahan: [
-        "Lepas tahan",
-        "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
+        'Lepas tahan',
+        'bg-zinc-500/10 text-zinc-600 dark:text-zinc-400',
     ],
     penyesuaian: [
-        "Penyesuaian",
-        "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
+        'Penyesuaian',
+        'bg-indigo-500/10 text-indigo-700 dark:text-indigo-400',
     ],
-    retur: ["Retur", "bg-sky-500/10 text-sky-700 dark:text-sky-400"],
-    rusak: ["Rusak/hilang", "bg-red-500/10 text-red-700 dark:text-red-400"],
-    opname: ["Opname", "bg-violet-500/10 text-violet-700 dark:text-violet-400"],
+    retur: ['Retur', 'bg-sky-500/10 text-sky-700 dark:text-sky-400'],
+    rusak: ['Rusak/hilang', 'bg-red-500/10 text-red-700 dark:text-red-400'],
+    opname: ['Opname', 'bg-violet-500/10 text-violet-700 dark:text-violet-400'],
 };
 
 export function JenisBadge({ jenis }: { jenis: string }) {
     const [label, cls] = JENIS_MUTASI[jenis] ?? [
         jenis,
-        "bg-muted text-muted-foreground",
+        'bg-muted text-muted-foreground',
     ];
     return (
         <span

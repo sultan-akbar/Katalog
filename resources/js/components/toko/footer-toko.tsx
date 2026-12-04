@@ -4,7 +4,10 @@ import { IkonSosmed, warnaSosmed } from '@/components/toko/ikon-sosmed';
 import type { FooterInfo, TokoInfo } from '@/components/toko/tipe';
 
 export default function FooterToko() {
-    const { footer, toko } = usePage<{ footer: FooterInfo | null; toko: TokoInfo | null }>().props;
+    const { footer, toko } = usePage<{
+        footer: FooterInfo | null;
+        toko: TokoInfo | null;
+    }>().props;
     if (!footer) return null;
 
     const sosial = footer.sosial ?? [];
@@ -16,7 +19,9 @@ export default function FooterToko() {
                 <div className="lg:col-span-5">
                     <Logo varian="penuh" className="h-10 w-auto" />
                     {footer.tentang && (
-                        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">{footer.tentang}</p>
+                        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                            {footer.tentang}
+                        </p>
                     )}
                 </div>
 
@@ -24,10 +29,29 @@ export default function FooterToko() {
                 <div className="hidden lg:col-span-3 lg:block lg:pl-6">
                     <h3 className="text-sm font-bold">Navigasi</h3>
                     <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                        <li><Link href="/" className="hover:text-sw-biru">Beranda</Link></li>
-                        <li><Link href="/shop" className="hover:text-sw-biru">Shop</Link></li>
-                        <li><Link href="/keranjang" className="hover:text-sw-biru">Keranjang</Link></li>
-                        <li><Link href="/akun" className="hover:text-sw-biru">Akun</Link></li>
+                        <li>
+                            <Link href="/" className="hover:text-sw-biru">
+                                Beranda
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="/shop" className="hover:text-sw-biru">
+                                Shop
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                href="/keranjang"
+                                className="hover:text-sw-biru"
+                            >
+                                Keranjang
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href="/akun" className="hover:text-sw-biru">
+                                Akun
+                            </Link>
+                        </li>
                     </ul>
                 </div>
 
@@ -35,13 +59,24 @@ export default function FooterToko() {
                 {sosial.length > 0 && (
                     <div className="lg:col-span-4">
                         <h3 className="text-sm font-bold">Sosial Media</h3>
-                        <p className="mt-4 text-sm text-muted-foreground">Ikuti kami untuk info produk dan promo terbaru.</p>
+                        <p className="mt-4 text-sm text-muted-foreground">
+                            Ikuti kami untuk info produk dan promo terbaru.
+                        </p>
                         <div className="mt-4 flex flex-wrap gap-2.5">
                             {sosial.map((s) => (
-                                <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer"
-                                    aria-label={s.platform} title={s.platform}
-                                    className={`inline-flex items-center gap-2 rounded-full border bg-background px-3.5 py-2 text-xs font-semibold capitalize transition ${warnaSosmed(s.platform)}`}>
-                                    <IkonSosmed nama={s.platform} className="size-4" />
+                                <a
+                                    key={s.url}
+                                    href={s.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={s.platform}
+                                    title={s.platform}
+                                    className={`inline-flex items-center gap-2 rounded-full border bg-background px-3.5 py-2 text-xs font-semibold capitalize transition ${warnaSosmed(s.platform)}`}
+                                >
+                                    <IkonSosmed
+                                        nama={s.platform}
+                                        className="size-4"
+                                    />
                                     {s.platform}
                                 </a>
                             ))}

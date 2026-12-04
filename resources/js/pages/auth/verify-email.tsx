@@ -20,17 +20,36 @@ export default function VerifyEmail({ status }: { status?: string }) {
                     <MailCheck className="size-9" />
                 </span>
             </div>
-            <Judul tengah judul="Cek email Anda" teks="Kami sudah mengirim tautan verifikasi ke email Anda. Klik tautan itu untuk mengaktifkan akun. Periksa juga folder Spam." />
+            <Judul
+                tengah
+                judul="Cek email Anda"
+                teks="Kami sudah mengirim tautan verifikasi ke email Anda. Klik tautan itu untuk mengaktifkan akun. Periksa juga folder Spam."
+            />
 
-            {status === 'verification-link-sent' && <Pesan>Tautan verifikasi baru sudah dikirim ke email yang Anda daftarkan.</Pesan>}
+            {status === 'verification-link-sent' && (
+                <Pesan>
+                    Tautan verifikasi baru sudah dikirim ke email yang Anda
+                    daftarkan.
+                </Pesan>
+            )}
 
             <form onSubmit={kirim} className="space-y-3">
-                <TombolAuth loading={f.processing}>Kirim ulang email verifikasi</TombolAuth>
+                <TombolAuth loading={f.processing}>
+                    Kirim ulang email verifikasi
+                </TombolAuth>
             </form>
 
             <div className="mt-5 flex items-center justify-center gap-5 text-sm">
-                <Link href="/" className="font-semibold text-sw-biru">Lanjut belanja</Link>
-                <button type="button" onClick={() => router.post('/logout')} className="text-muted-foreground">Keluar</button>
+                <Link href="/" className="font-semibold text-sw-biru">
+                    Lanjut belanja
+                </Link>
+                <button
+                    type="button"
+                    onClick={() => router.post('/logout')}
+                    className="text-muted-foreground"
+                >
+                    Keluar
+                </button>
             </div>
         </>
     );

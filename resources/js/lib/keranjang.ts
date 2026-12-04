@@ -1,6 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
-export type ItemKeranjang = { varian_id: number; jumlah: number; pilih: boolean };
+export type ItemKeranjang = {
+    varian_id: number;
+    jumlah: number;
+    pilih: boolean;
+};
 
 const KUNCI = 'sw_keranjang_v1';
 const MAKS = 99;
@@ -11,14 +15,25 @@ const pendengar = new Set<() => void>();
 
 function baca(): ItemKeranjang[] {
     try {
-        const mentah: unknown = JSON.parse(window.localStorage.getItem(KUNCI) ?? '[]');
+        const mentah: unknown = JSON.parse(
+            window.localStorage.getItem(KUNCI) ?? '[]',
+        );
         if (!Array.isArray(mentah)) return KOSONG;
         const peta = new Map<number, ItemKeranjang>();
         for (const x of mentah as Partial<ItemKeranjang>[]) {
             const id = Number(x?.varian_id);
             const n = Number(x?.jumlah);
-            if (Number.isInteger(id) && id > 0 && Number.isInteger(n) && n > 0) {
-                peta.set(id, { varian_id: id, jumlah: Math.min(n, MAKS), pilih: x?.pilih !== false });
+            if (
+                Number.isInteger(id) &&
+                id > 0 &&
+                Number.isInteger(n) &&
+                n > 0
+            ) {
+                peta.set(id, {
+                    varian_id: id,
+                    jumlah: Math.min(n, MAKS),
+                    pilih: x?.pilih !== false,
+                });
             }
         }
         return Array.from(peta.values()).slice(0, 50);
@@ -62,7 +77,11 @@ export function useKeranjang() {
 /** Barang yang dipilih untuk checkout (dipakai halaman checkout). */
 export const ambilDipilih = () => ambil().filter((i) => i.pilih);
 
-export function tambahKeranjang(id: number, jumlah = 1, maks = MAKS): { jumlah: number; dibatasi: boolean } {
+export function tambahKeranjang(
+    id: number,
+    jumlah = 1,
+    maks = MAKS,
+): { jumlah: number; dibatasi: boolean } {
     const batas = Math.max(1, Math.min(maks, MAKS));
     const items = [...ambil()];
     const i = items.findIndex((x) => x.varian_id === id);
@@ -79,7 +98,9 @@ export function tambahKeranjang(id: number, jumlah = 1, maks = MAKS): { jumlah: 
 /** "Beli sekarang": jumlah persis seperti diminta, hanya barang ini yang terpilih. */
 export function beliLangsung(id: number, jumlah: number, maks = MAKS) {
     const n = Math.max(1, Math.min(Math.floor(jumlah), maks, MAKS));
-    const lain = ambil().filter((x) => x.varian_id !== id).map((x) => ({ ...x, pilih: false }));
+    const lain = ambil()
+        .filter((x) => x.varian_id !== id)
+        .map((x) => ({ ...x, pilih: false }));
     tulis([{ varian_id: id, jumlah: n, pilih: true }, ...lain].slice(0, 50));
 }
 
@@ -93,7 +114,8 @@ export function setPilihBanyak(ids: number[], pilih: boolean) {
     tulis(ambil().map((x) => (set.has(x.varian_id) ? { ...x, pilih } : x)));
 }
 
-export const setPilih = (id: number, pilih: boolean) => setPilihBanyak([id], pilih);
+export const setPilih = (id: number, pilih: boolean) =>
+    setPilihBanyak([id], pilih);
 
 export function hapusItems(ids: number[]) {
     const set = new Set(ids);

@@ -1,22 +1,22 @@
-import { Head, Link, usePage } from "@inertiajs/react";
-import { ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
-import { ReactNode, useEffect, useRef, useState } from "react";
-import CipratanCat from "@/components/toko/cipratan-cat";
-import FooterToko from "@/components/toko/footer-toko";
-import { Butir, Daftar, Muncul } from "@/components/toko/gerak";
-import KontakToko from "@/components/toko/kontak-toko";
-import LayananToko from "@/components/toko/layanan-toko";
-import PasangAplikasi from "@/components/toko/pasang-aplikasi";
-import ProdukBeranda from "@/components/toko/produk-beranda";
-import { useGulir } from "@/components/toko/smooth-scroll";
-import Tautan from "@/components/toko/tautan";
-import { ProdukKartu, SEMBUNYI_SCROLL, TokoInfo } from "@/components/toko/tipe";
-import Logo from "@/components/logo";
-import VoucherCard from "@/components/voucher-card";
-import StoreLayout from "@/layouts/store-layout";
-import { gsap, kurangiGerak, useGSAP } from "@/lib/gerak";
-import { nomorWa } from "@/lib/format";
+import { Head, Link, usePage } from '@inertiajs/react';
+import { ChevronRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import CipratanCat from '@/components/toko/cipratan-cat';
+import FooterToko from '@/components/toko/footer-toko';
+import { Butir, Daftar, Muncul } from '@/components/toko/gerak';
+import KontakToko from '@/components/toko/kontak-toko';
+import LayananToko from '@/components/toko/layanan-toko';
+import PasangAplikasi from '@/components/toko/pasang-aplikasi';
+import ProdukBeranda from '@/components/toko/produk-beranda';
+import { useGulir } from '@/components/toko/smooth-scroll';
+import Tautan from '@/components/toko/tautan';
+import { ProdukKartu, SEMBUNYI_SCROLL, TokoInfo } from '@/components/toko/tipe';
+import Logo from '@/components/logo';
+import VoucherCard from '@/components/voucher-card';
+import StoreLayout from '@/layouts/store-layout';
+import { gsap, kurangiGerak, useGSAP } from '@/lib/gerak';
+import { nomorWa } from '@/lib/format';
 
 type Slide = {
     judul: string | null;
@@ -29,7 +29,12 @@ type Slide = {
 type Props = {
     slide: Slide[];
     kategori: { id: number; nama: string; slug: string }[];
-    voucher: { kode: string; judul: string; syarat: string; gambar?: string | null }[];
+    voucher: {
+        kode: string;
+        judul: string;
+        syarat: string;
+        gambar?: string | null;
+    }[];
     unggulan: ProdukKartu[];
     terbaru: ProdukKartu[];
     tentang: string[];
@@ -40,19 +45,19 @@ type Props = {
     };
 };
 
-const PERUSAHAAN = "PT SinergiWarna";
+const PERUSAHAAN = 'PT SinergiWarna';
 const TAB = [
-    { id: "sorotan", t: "Sorotan" },
-    { id: "tentang", t: "Tentang" },
-    { id: "layanan", t: "Layanan" },
-    { id: "produk", t: "Produk" },
-    { id: "kontak", t: "Kontak" },
+    { id: 'sorotan', t: 'Sorotan' },
+    { id: 'tentang', t: 'Tentang' },
+    { id: 'layanan', t: 'Layanan' },
+    { id: 'produk', t: 'Produk' },
+    { id: 'kontak', t: 'Kontak' },
 ];
 /* tinggi navbar toko + tab; dipakai sebagai offset saat scroll ke bagian */
 const OFFSET_TAB = -112;
 
 /* pembatas lebar agar tetap rapi di tablet, laptop, dan monitor lebar */
-const WADAH = "mx-auto w-full max-w-6xl";
+const WADAH = 'mx-auto w-full max-w-6xl';
 
 function Judul({ children }: { children: ReactNode }) {
     return (
@@ -105,7 +110,7 @@ function Bagian({
 /* angka yang menghitung naik saat masuk layar (GSAP ScrollTrigger) */
 function Angka({ nilai }: { nilai: number }) {
     const el = useRef<HTMLSpanElement>(null);
-    const fmt = (v: number) => Math.round(v).toLocaleString("id-ID");
+    const fmt = (v: number) => Math.round(v).toLocaleString('id-ID');
 
     useGSAP(
         () => {
@@ -119,8 +124,8 @@ function Angka({ nilai }: { nilai: number }) {
             gsap.to(o, {
                 v: nilai,
                 duration: 1.6,
-                ease: "power2.out",
-                scrollTrigger: { trigger: node, start: "top 92%", once: true },
+                ease: 'power2.out',
+                scrollTrigger: { trigger: node, start: 'top 92%', once: true },
                 onUpdate: () => {
                     node.textContent = fmt(o.v);
                 },
@@ -149,17 +154,17 @@ function Hero({ slide }: { slide: Slide[] }) {
             const mm = gsap.matchMedia();
 
             if (slide.length === 0) {
-                gsap.from(".hero-anim", {
+                gsap.from('.hero-anim', {
                     y: 28,
                     opacity: 0,
                     duration: 0.8,
-                    ease: "power3.out",
+                    ease: 'power3.out',
                     stagger: 0.12,
                 });
-                gsap.to(".hero-blob", {
+                gsap.to('.hero-blob', {
                     y: -14,
                     duration: 3,
-                    ease: "sine.inOut",
+                    ease: 'sine.inOut',
                     yoyo: true,
                     repeat: -1,
                     stagger: 0.6,
@@ -168,20 +173,20 @@ function Hero({ slide }: { slide: Slide[] }) {
             }
 
             mm.add(
-                { besar: "(min-width: 768px)", kecil: "(max-width: 767px)" },
+                { besar: '(min-width: 768px)', kecil: '(max-width: 767px)' },
                 (ctx) => {
                     const besar = Boolean(ctx.conditions?.besar);
                     gsap.fromTo(
-                        ".hero-img",
+                        '.hero-img',
                         { scale: 1.12, yPercent: 0 },
                         {
                             scale: 1.12,
                             yPercent: besar ? 5 : 3,
-                            ease: "none",
+                            ease: 'none',
                             scrollTrigger: {
                                 trigger: akar.current,
-                                start: "top top",
-                                end: "bottom top",
+                                start: 'top top',
+                                end: 'bottom top',
                                 scrub: true,
                             },
                         },
@@ -201,7 +206,7 @@ function Hero({ slide }: { slide: Slide[] }) {
             if (!el || jeda.current) return;
             const n =
                 (Math.round(el.scrollLeft / el.clientWidth) + 1) % slide.length;
-            el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+            el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' });
         }, 5000);
         return () => clearInterval(t);
     }, [slide.length]);
@@ -212,13 +217,13 @@ function Hero({ slide }: { slide: Slide[] }) {
                 ref={akar}
                 className="relative overflow-hidden bg-gradient-to-br from-sw-navy via-sw-biru to-sw-merah p-6 pb-8 text-white sm:p-8 md:rounded-2xl md:p-12 lg:p-16"
             >
-                <div className="hero-blob absolute -right-10 -top-10 size-44 rounded-full bg-white/10 md:size-64" />
-                <div className="hero-blob absolute -bottom-14 right-14 size-36 rounded-full bg-sw-merah/50 blur-xl md:size-52" />
+                <div className="hero-blob absolute -top-10 -right-10 size-44 rounded-full bg-white/10 md:size-64" />
+                <div className="hero-blob absolute right-14 -bottom-14 size-36 rounded-full bg-sw-merah/50 blur-xl md:size-52" />
                 <div className="relative">
                     <span className="hero-anim inline-flex rounded-2xl bg-white p-2.5 shadow-lg">
                         <Logo varian="ikon" className="h-10 w-auto md:h-12" />
                     </span>
-                    <div className="hero-anim mt-4 text-xs font-semibold uppercase tracking-widest text-white/80">
+                    <div className="hero-anim mt-4 text-xs font-semibold tracking-widest text-white/80 uppercase">
                         Selamat datang di
                     </div>
                     <h1 className="hero-anim mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
@@ -275,8 +280,8 @@ function Hero({ slide }: { slide: Slide[] }) {
                             )}
                             <img
                                 src={s.desktop}
-                                alt={s.judul ?? ""}
-                                loading={idx === 0 ? "eager" : "lazy"}
+                                alt={s.judul ?? ''}
+                                loading={idx === 0 ? 'eager' : 'lazy'}
                                 decoding="async"
                                 className="hero-img size-full object-cover"
                             />
@@ -296,7 +301,7 @@ function Hero({ slide }: { slide: Slide[] }) {
                                     className="max-w-3xl"
                                 >
                                     {s.judul && (
-                                        <h2 className="text-xl font-extrabold leading-tight sm:text-2xl md:text-4xl">
+                                        <h2 className="text-xl leading-tight font-extrabold sm:text-2xl md:text-4xl">
                                             {s.judul}
                                         </h2>
                                     )}
@@ -325,8 +330,12 @@ function Hero({ slide }: { slide: Slide[] }) {
                         <motion.span
                             key={s.desktop}
                             animate={{ width: idx === i ? 20 : 6 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                            className={`h-1.5 rounded-full ${idx === i ? "bg-sw-merah" : "bg-white/70"}`}
+                            transition={{
+                                type: 'spring',
+                                stiffness: 400,
+                                damping: 30,
+                            }}
+                            className={`h-1.5 rounded-full ${idx === i ? 'bg-sw-merah' : 'bg-white/70'}`}
                         />
                     ))}
                 </div>
@@ -345,7 +354,7 @@ export default function Beranda({
     layanan,
 }: Props) {
     const { toko } = usePage<{ toko: TokoInfo | null }>().props;
-    const [aktif, setAktif] = useState("sorotan");
+    const [aktif, setAktif] = useState('sorotan');
     const strip = useRef<HTMLDivElement>(null);
     const gulir = useGulir();
 
@@ -364,7 +373,7 @@ export default function Beranda({
                     )[0];
                 if (terlihat) setAktif(terlihat.target.id);
             },
-            { rootMargin: "-120px 0px -55% 0px" },
+            { rootMargin: '-120px 0px -55% 0px' },
         );
         els.forEach((el) => io.observe(el));
         return () => io.disconnect();
@@ -378,7 +387,7 @@ export default function Beranda({
             wadah.scrollTo({
                 left:
                     el.offsetLeft - wadah.clientWidth / 2 + el.clientWidth / 2,
-                behavior: "smooth",
+                behavior: 'smooth',
             });
     }, [aktif]);
 
@@ -387,11 +396,11 @@ export default function Beranda({
         if (el) gulir(el, OFFSET_TAB);
     };
 
-    const wa = toko?.whatsapp ? nomorWa(toko.whatsapp) : "";
+    const wa = toko?.whatsapp ? nomorWa(toko.whatsapp) : '';
     const pengiriman = [
         ...layanan.ekspedisi.map((e) => e.toUpperCase()),
-        layanan.kurir_toko ? "Kurir toko" : null,
-        layanan.ambil_di_toko ? "Ambil di toko" : null,
+        layanan.kurir_toko ? 'Kurir toko' : null,
+        layanan.ambil_di_toko ? 'Ambil di toko' : null,
     ].filter((x): x is string => Boolean(x));
 
     return (
@@ -412,13 +421,17 @@ export default function Beranda({
                             aria-selected={aktif === t.id}
                             data-aktif={aktif === t.id}
                             onClick={() => pergi(t.id)}
-                            className={`relative shrink-0 px-4 py-3 text-sm font-bold transition-colors ${aktif === t.id ? "text-sw-biru" : "text-muted-foreground hover:text-foreground"}`}
+                            className={`relative shrink-0 px-4 py-3 text-sm font-bold transition-colors ${aktif === t.id ? 'text-sw-biru' : 'text-muted-foreground hover:text-foreground'}`}
                         >
                             {t.t}
                             {aktif === t.id && (
                                 <motion.span
                                     layoutId="garis-tab-beranda"
-                                    transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                                    transition={{
+                                        type: 'spring',
+                                        stiffness: 500,
+                                        damping: 38,
+                                    }}
                                     className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-sw-merah to-sw-biru"
                                 />
                             )}
@@ -446,7 +459,10 @@ export default function Beranda({
                                 jeda={0.08}
                             >
                                 {voucher.map((v) => (
-                                    <Butir key={v.kode} className="shrink-0 snap-start">
+                                    <Butir
+                                        key={v.kode}
+                                        className="shrink-0 snap-start"
+                                    >
                                         <VoucherCard
                                             kode={v.kode}
                                             judul={v.judul}
@@ -467,7 +483,10 @@ export default function Beranda({
                     <div className="relative flex h-44 items-center justify-center overflow-hidden bg-white md:h-auto md:min-h-64">
                         <CipratanCat />
                         <div className="relative z-10 w-fit rounded-2xl bg-white p-3 shadow-xl ring-1 ring-black/5">
-                            <Logo varian="penuh" className="h-16 w-auto md:h-20" />
+                            <Logo
+                                varian="penuh"
+                                className="h-16 w-auto md:h-20"
+                            />
                         </div>
                     </div>
                     <div className="space-y-3 p-5 text-sm leading-relaxed text-muted-foreground md:p-8 md:text-base">
@@ -494,7 +513,7 @@ export default function Beranda({
             <Bagian
                 id="produk"
                 judul="Produk kami"
-                aksi={{ href: "/shop", label: "Lihat semua" }}
+                aksi={{ href: '/shop', label: 'Lihat semua' }}
             >
                 <ProdukBeranda
                     kategori={kategori}

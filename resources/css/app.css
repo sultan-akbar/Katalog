@@ -13,7 +13,7 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
-        --animate-melayang: melayang 4.5s ease-in-out infinite;
+    --animate-melayang: melayang 4.5s ease-in-out infinite;
     --animate-kilau: kilau 3.2s ease-in-out infinite;
     --animate-tetes: tetes 2.6s ease-in-out infinite;
 
@@ -142,7 +142,6 @@
     --sidebar-ring: oklch(0.439 0 0);
 }
 
-
 @layer base {
     * {
         @apply border-border;
@@ -154,17 +153,29 @@
 }
 
 @keyframes melayang {
-    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50%      { transform: translateY(-9px) rotate(var(--r, 0deg)); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+        transform: translateY(-9px) rotate(var(--r, 0deg));
+    }
 }
 @keyframes kilau {
-    0%   { transform: translateX(-130%) skewX(-18deg); }
-    60%, 100% { transform: translateX(260%) skewX(-18deg); }
+    0% {
+        transform: translateX(-130%) skewX(-18deg);
+    }
+    60%,
+    100% {
+        transform: translateX(260%) skewX(-18deg);
+    }
 }
 @keyframes tetes {
-    0%, 100% { transform: scaleY(1); }
-    50%      { transform: scaleY(1.18); }
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(1.18);
+    }
 }
-
-
-

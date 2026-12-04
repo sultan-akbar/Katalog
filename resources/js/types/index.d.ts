@@ -1,4 +1,4 @@
-  export type Auth = {
-      user: User;
-      izin: string[];
-  };
+export type Auth = {
+    user: User;
+    izin: string[];
+};

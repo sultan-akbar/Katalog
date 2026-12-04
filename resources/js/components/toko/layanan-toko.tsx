@@ -1,4 +1,11 @@
-import { PackageCheck, ShieldCheck, Sparkles, Ticket, Truck, Wallet } from 'lucide-react';
+import {
+    PackageCheck,
+    ShieldCheck,
+    Sparkles,
+    Ticket,
+    Truck,
+    Wallet,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
@@ -27,7 +34,7 @@ function Kartu({
             {/* bercak warna yang melebar dari pojok saat disentuh */}
             <span
                 aria-hidden
-                className={`pointer-events-none absolute -left-10 -top-10 size-24 rounded-full transition-transform duration-700 ease-out group-hover:scale-[7] ${blob}`}
+                className={`pointer-events-none absolute -top-10 -left-10 size-24 rounded-full transition-transform duration-700 ease-out group-hover:scale-[7] ${blob}`}
             />
             <div className="relative">{children}</div>
         </div>
@@ -156,7 +163,8 @@ export default function LayananToko({ pengiriman }: Props) {
                                 Pengiriman fleksibel
                             </div>
                             <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                                Pilih diantar ke rumah atau ambil sendiri di toko.
+                                Pilih diantar ke rumah atau ambil sendiri di
+                                toko.
                             </p>
                         </div>
                     </div>
@@ -198,7 +206,10 @@ export default function LayananToko({ pengiriman }: Props) {
                             aria-hidden
                             className="swl-koin absolute -top-3 left-1/2 z-10 -ml-1.5 size-3 rounded-full bg-amber-400 opacity-0 ring-2 ring-amber-200"
                         />
-                        <Tile warna="from-sw-merah to-sw-merah-tua" kelas="swl-dompet">
+                        <Tile
+                            warna="from-sw-merah to-sw-merah-tua"
+                            kelas="swl-dompet"
+                        >
                             <Wallet className="size-5" />
                         </Tile>
                     </div>
@@ -206,7 +217,8 @@ export default function LayananToko({ pengiriman }: Props) {
                         Pembayaran mudah
                     </div>
                     <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                        Beragam metode pembayaran lewat payment gateway terpercaya.
+                        Beragam metode pembayaran lewat payment gateway
+                        terpercaya.
                     </p>
                 </Kartu>
 
@@ -216,7 +228,7 @@ export default function LayananToko({ pengiriman }: Props) {
                         <Sparkles
                             aria-hidden
                             style={v('--k', '.2s')}
-                            className="swl-kilau absolute -right-2 -top-2 size-4 text-amber-400"
+                            className="swl-kilau absolute -top-2 -right-2 size-4 text-amber-400"
                         />
                         <Sparkles
                             aria-hidden
@@ -246,7 +258,8 @@ export default function LayananToko({ pengiriman }: Props) {
                                 Lacak pesanan
                             </div>
                             <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                                Pantau status pesanan dan nomor resi langsung dari akun Anda.
+                                Pantau status pesanan dan nomor resi langsung
+                                dari akun Anda.
                             </p>
                         </div>
                     </div>
@@ -265,7 +278,7 @@ export default function LayananToko({ pengiriman }: Props) {
                                     <span className="swl-isi absolute inset-0 rounded-full bg-sw-biru" />
                                 </span>
                                 {i < LANGKAH.length - 1 && (
-                                    <span className="absolute left-4 right-1 top-[6px] h-0.5 overflow-hidden rounded-full bg-muted-foreground/20">
+                                    <span className="absolute top-[6px] right-1 left-4 h-0.5 overflow-hidden rounded-full bg-muted-foreground/20">
                                         <span className="swl-garis block size-full bg-sw-biru" />
                                     </span>
                                 )}

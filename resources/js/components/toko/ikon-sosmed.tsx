@@ -2,7 +2,13 @@ import { Globe, Mail, MessageCircle, Send } from 'lucide-react';
 
 type P = { nama: string; className?: string };
 
-const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+const stroke = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 2,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+} as const;
 
 // Ikon brand dibuat manual karena lucide-react versi baru tidak menyertakan ikon brand.
 export function IkonSosmed({ nama, className = 'size-4' }: P) {
@@ -55,22 +61,32 @@ export function IkonSosmed({ nama, className = 'size-4' }: P) {
             </svg>
         );
     }
-    if (n.includes('whatsapp') || n === 'wa') return <MessageCircle className={className} />;
+    if (n.includes('whatsapp') || n === 'wa')
+        return <MessageCircle className={className} />;
     if (n.includes('telegram')) return <Send className={className} />;
-    if (n.includes('email') || n.includes('mail')) return <Mail className={className} />;
+    if (n.includes('email') || n.includes('mail'))
+        return <Mail className={className} />;
     return <Globe className={className} />;
 }
 
 // Warna hover per platform
 export function warnaSosmed(nama: string) {
     const n = nama.toLowerCase();
-    if (n.includes('instagram')) return 'hover:border-transparent hover:bg-gradient-to-tr hover:from-amber-400 hover:via-pink-500 hover:to-purple-600 hover:text-white';
-    if (n.includes('tiktok')) return 'hover:border-black hover:bg-black hover:text-white';
-    if (n.includes('whatsapp') || n === 'wa') return 'hover:border-emerald-600 hover:bg-emerald-600 hover:text-white';
-    if (n.includes('facebook')) return 'hover:border-blue-600 hover:bg-blue-600 hover:text-white';
-    if (n.includes('youtube')) return 'hover:border-red-600 hover:bg-red-600 hover:text-white';
-    if (n === 'x' || n.includes('twitter')) return 'hover:border-black hover:bg-black hover:text-white';
-    if (n.includes('linkedin')) return 'hover:border-sky-700 hover:bg-sky-700 hover:text-white';
-    if (n.includes('telegram')) return 'hover:border-sky-500 hover:bg-sky-500 hover:text-white';
+    if (n.includes('instagram'))
+        return 'hover:border-transparent hover:bg-gradient-to-tr hover:from-amber-400 hover:via-pink-500 hover:to-purple-600 hover:text-white';
+    if (n.includes('tiktok'))
+        return 'hover:border-black hover:bg-black hover:text-white';
+    if (n.includes('whatsapp') || n === 'wa')
+        return 'hover:border-emerald-600 hover:bg-emerald-600 hover:text-white';
+    if (n.includes('facebook'))
+        return 'hover:border-blue-600 hover:bg-blue-600 hover:text-white';
+    if (n.includes('youtube'))
+        return 'hover:border-red-600 hover:bg-red-600 hover:text-white';
+    if (n === 'x' || n.includes('twitter'))
+        return 'hover:border-black hover:bg-black hover:text-white';
+    if (n.includes('linkedin'))
+        return 'hover:border-sky-700 hover:bg-sky-700 hover:text-white';
+    if (n.includes('telegram'))
+        return 'hover:border-sky-500 hover:bg-sky-500 hover:text-white';
     return 'hover:border-sw-biru hover:bg-sw-biru hover:text-white';
 }

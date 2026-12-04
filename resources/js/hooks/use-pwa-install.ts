@@ -4,7 +4,10 @@ export function usePwaInstall() {
     const [prompt, setPrompt] = useState<any>(null);
 
     useEffect(() => {
-        const onPrompt = (e: Event) => { e.preventDefault(); setPrompt(e); };
+        const onPrompt = (e: Event) => {
+            e.preventDefault();
+            setPrompt(e);
+        };
         const onInstalled = () => setPrompt(null);
         window.addEventListener('beforeinstallprompt', onPrompt);
         window.addEventListener('appinstalled', onInstalled);

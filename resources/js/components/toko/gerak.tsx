@@ -45,20 +45,34 @@ export function Daftar({
             initial={kurang ? 'show' : 'hidden'}
             whileInView="show"
             viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: jeda } } }}
+            variants={{
+                hidden: {},
+                show: { transition: { staggerChildren: jeda } },
+            }}
         >
             {children}
         </motion.div>
     );
 }
 
-export function Butir({ children, className }: { children: ReactNode; className?: string }) {
+export function Butir({
+    children,
+    className,
+}: {
+    children: ReactNode;
+    className?: string;
+}) {
     return (
         <motion.div
             className={className}
             variants={{
                 hidden: { opacity: 0, y: 20, scale: 0.98 },
-                show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } },
+                show: {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: { duration: 0.5, ease: EASE },
+                },
             }}
         >
             {children}

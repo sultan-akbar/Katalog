@@ -1,6 +1,11 @@
-const fmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+const fmt = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+});
 
-export const rupiah = (n: number | string | null | undefined) => fmt.format(Number(n ?? 0));
+export const rupiah = (n: number | string | null | undefined) =>
+    fmt.format(Number(n ?? 0));
 
 export function ringkas(n: number): string {
     if (n < 1000) return String(n);

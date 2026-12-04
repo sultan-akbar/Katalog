@@ -2,7 +2,14 @@ import { router } from '@inertiajs/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { motion, useScroll, useSpring } from 'motion/react';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import {
+    createContext,
+    ReactNode,
+    useCallback,
+    useContext,
+    useEffect,
+    useState,
+} from 'react';
 import { gsap, kurangiGerak, ScrollTrigger } from '@/lib/gerak';
 
 const LenisCtx = createContext<Lenis | null>(null);
@@ -25,7 +32,10 @@ export function useGulir() {
                 window.scrollTo({ top: target + offset, behavior: 'smooth' });
                 return;
             }
-            const el = typeof target === 'string' ? document.querySelector(target) : target;
+            const el =
+                typeof target === 'string'
+                    ? document.querySelector(target)
+                    : target;
             el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
         [lenis],
@@ -34,7 +44,11 @@ export function useGulir() {
 
 function ProgresGulir() {
     const { scrollYProgress } = useScroll();
-    const skala = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+    const skala = useSpring(scrollYProgress, {
+        stiffness: 140,
+        damping: 30,
+        mass: 0.3,
+    });
     return (
         <motion.div
             aria-hidden
@@ -57,7 +71,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
             syncTouch: false,
             // modal/dialog & area bertanda data-lenis-prevent scroll sendiri (admin: modal, sidebar)
             prevent: (node) =>
-                node.closest?.('[data-lenis-prevent], [role="dialog"], [aria-modal="true"]') !== null,
+                node.closest?.(
+                    '[data-lenis-prevent], [role="dialog"], [aria-modal="true"]',
+                ) !== null,
         });
 
         // Sinkronkan Lenis <-> GSAP ScrollTrigger
