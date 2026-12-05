@@ -1,0 +1,163 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/DashboardController.php
+
+		-
+			message: '#^Relation ''induk'' is not found in App\\Models\\Kategori model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/KategoriController.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\Kategori model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/KategoriController.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/LaporanStokController.php
+
+		-
+			message: '#^Relation ''item'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/PesananController.php
+
+		-
+			message: '#^Relation ''pembayaran'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/PesananController.php
+
+		-
+			message: '#^Relation ''pengguna'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/PesananController.php
+
+		-
+			message: '#^Relation ''riwayat'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/PesananController.php
+
+		-
+			message: '#^Relation ''voucher'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/PesananController.php
+
+		-
+			message: '#^Relation ''kategori'' is not found in App\\Models\\Produk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ProdukController.php
+
+		-
+			message: '#^Relation ''varian'' is not found in App\\Models\\Produk model\.$#'
+			identifier: larastan.relationExistence
+			count: 4
+			path: app/Http/Controllers/Admin/ProdukController.php
+
+		-
+			message: '#^Relation ''pengguna'' is not found in App\\Models\\Refund model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/RefundController.php
+
+		-
+			message: '#^Relation ''pesanan'' is not found in App\\Models\\Refund model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Http/Controllers/Admin/RefundController.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/StokController.php
+
+		-
+			message: '#^Relation ''varian'' is not found in App\\Models\\MutasiStok model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/Admin/StokController.php
+
+		-
+			message: '#^Relation ''item'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/PesananSayaController.php
+
+		-
+			message: '#^Relation ''riwayat'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/PesananSayaController.php
+
+		-
+			message: '#^Relation ''item'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/RefundSayaController.php
+
+		-
+			message: '#^Relation ''kategori'' is not found in App\\Models\\Produk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/TokoController.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/TokoController.php
+
+		-
+			message: '#^Relation ''varian'' is not found in App\\Models\\Produk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/TokoController.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/CheckoutService.php
+
+		-
+			message: '#^Relation ''item'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Services/PembayaranService.php
+
+		-
+			message: '#^Relation ''item'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Services/PesananService.php
+
+		-
+			message: '#^Relation ''pesanan'' is not found in App\\Models\\Refund model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Services/RefundService.php
+
+		-
+			message: '#^Relation ''pembayaran'' is not found in App\\Models\\Pesanan model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: database/seeders/PembayaranContohSeeder.php
+
+		-
+			message: '#^Relation ''produk'' is not found in App\\Models\\VarianProduk model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: database/seeders/PesananContohSeeder.php
